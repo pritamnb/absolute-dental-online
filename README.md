@@ -32,3 +32,12 @@ npm run build    # outputs dist/
 - State Dental Council registration number (About + footer)
 - Privacy policy page (the site collects names, emails and phone numbers)
 - Real clinic and portrait photos
+
+## Auto-deploy
+
+Pushing to `main` deploys to production automatically:
+
+1. GitHub Actions (`.github/workflows/deploy.yml`) runs `npm run build` and publishes `dist/` to the `production` branch.
+2. Hostinger (absolutedental.in → Advanced → Git) is linked to the `production` branch and pulls it whenever GitHub calls its deploy webhook.
+
+Don't commit to `production` by hand; it is overwritten on every deploy.
