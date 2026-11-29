@@ -73,11 +73,14 @@ export const About = () => {
         </div>
       </div>
       <section id="training" aria-labelledby="training-heading" className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-16 scroll-mt-24">
-        <h3 id="training-heading" className="font-serif-d text-3xl sm:text-4xl text-[#112F2A]">Training &amp; professional development</h3>
+        <h3 id="training-heading" className="font-serif-d text-3xl sm:text-4xl text-[#112F2A]">Clinical experience &amp; professional development</h3>
         <ul className="mt-6 grid sm:grid-cols-2 gap-x-10">
           {[
-            ["March 2020", "Dental Clinical Skill Enhancement Programme", "Dental Excellence Skill Enhancement Course with Dr Shail Jaggi."],
-            ["May–October 2021", "Comprehensive Clinical Dentistry Training & Internship", "Six months at KDC Dental Academy, Rajarajeshwari Nagar, Bangalore."],
+            ["August 2018–August 2019", "Dental intern", "Full-time internship at Pravara Institute of Medical Sciences in Loni, Maharashtra."],
+            ["January–March 2020", "Associate dentist intern", "Internship at Dr Mane’s Dental Clinic in Pune district, with experience in aesthetic and restorative dentistry."],
+            ["March 2021", "Dentalwiz apprenticeship", "Studied clinical dentistry at Dentalwiz in Pune district. Her training with Dr Shail Jaggi included five days of classroom teaching and hands-on practice."],
+            ["April–May 2021", "Pledge a Smile", "Volunteered with Pledge a Smile in Maharashtra."],
+            ["May–October 2021", "Comprehensive Clinical Dentistry Training & Internship", "Six-month student internship at KDC Dental Academy in Rajarajeshwari Nagar, Bengaluru."],
             ["9–11 September 2021", "Mastering Smile Transformations", "A three-day advanced hands-on course in aesthetic dentistry with Dr Kshama Chandan in Pune, India."],
             ["26 March 2024", "Masterclass in Social Media Marketing for Dentistry", "Conducted by Dr Kshama Chandan."],
           ].map(([date, title, detail]) => (
