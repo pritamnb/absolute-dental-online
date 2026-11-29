@@ -53,7 +53,7 @@ export const About = () => {
           <p className="max-w-lg text-lg leading-relaxed text-[#43615B]">Dr Prachi has cared for patients with tooth pain, gum problems and damaged teeth. On your call, she’ll help you understand your options and when to see a dentist in person.</p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2" data-testid="about-bio-list">
             {[
-              [Stethoscope, "5+ years", "Caring for dental patients"],
+              [Stethoscope, "5+ years of clinical experience", "From routine check-ups to root canal treatment and crowns."],
               [GraduationCap, "Bachelor of Dental Surgery", "Rural Dental College, Loni"],
               [Award, "6 months of clinical training", "Hands-on dentistry at KDC Dental Academy, Bengaluru"],
               [Heart, "Two family firsts", "The first doctor in her family and the first to open her own clinic, Absolute Dental Care."],
