@@ -1,6 +1,27 @@
 import { Check, Instagram, Youtube } from "lucide-react";
 import { Reveal, MaskLines } from "./Reveal";
 
+const galleryPhotos = [
+  ["clinical-comparison-1", "First smile comparison, before on the left and after on the right"],
+  ["clinical-comparison-2", "Second smile comparison, before on the left and after on the right"],
+  ["clinic-visit", "A portrait with a patient in the clinic corridor"],
+  ["gallery/pink-sari", "A visit with a patient in a pink sari"],
+  ["gallery/pink-shirt", "A child sitting cross-legged in the dental chair"],
+  ["gallery/green-sari", "A portrait with a patient in a green sari"],
+  ["gallery/floral-dress", "A child and her dentist making a heart with their hands"],
+  ["gallery/blue-sari", "A patient in a blue sari beside her dentist"],
+  ["gallery/pink-cap", "A young visitor in a pink cap giving a thumbs-up"],
+  ["gallery/orange-sari", "A seated patient in an orange sari"],
+  ["gallery/blue-dress", "A child and her dentist giving a thumbs-up"],
+  ["gallery/white-cap", "A patient in a white cap giving a thumbs-up"],
+  ["gallery/appreciation", "Presentation of a certificate of appreciation"],
+  ["gallery/chairside", "A seated patient with his dentist in black scrubs"],
+  ["gallery/grey-shirt", "A smiling child in the dental chair"],
+  ["gallery/clinic-portrait", "A patient in glasses beside his dentist"],
+  ["gallery/car-vest", "A young patient in a patterned vest in the dental chair"],
+  ["gallery/examination", "A chairside examination under the dental light"],
+];
+
 const bio = [
   "Bachelor of Dental Surgery (BDS), Rural Dental College, Pravara Institute of Medical Sciences, Loni (2020)",
   "More than 5 years of hands-on clinical experience",
@@ -15,7 +36,7 @@ export const About = () => {
         <Reveal className="lg:col-span-5 relative">
           <div className="arch relative overflow-hidden h-[460px] sm:h-[600px] bg-[#164039]" data-testid="about-portrait-frame">
             <img src="/img/dr-prachi-laddha.webp" alt="Dr. Prachi Laddha" loading="lazy" className="w-full h-full object-cover object-center" />
-            <span className="absolute bottom-6 left-6 right-6 rounded-2xl bg-[#FAF9F5]/95 px-4 py-3 text-xs text-[#43615B]">Dr. Prachi Laddha, BDS</span>
+            <span className="absolute bottom-6 left-6 right-6 rounded-2xl bg-[#FAF9F5]/95 px-4 py-3 text-xs text-[#43615B]">Dr Prachi Laddha, BDS</span>
           </div>
           <div className="hidden sm:block absolute -right-6 top-14 rounded-2xl bg-[#C98B3B] text-[#0E2924] px-5 py-4 rotate-3 shadow-xl">
             <div className="font-serif-d text-4xl leading-none">5+</div>
@@ -51,9 +72,18 @@ export const About = () => {
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-16">
         <h3 className="font-serif-d text-3xl sm:text-4xl text-[#112F2A] mb-6">Clinic photo gallery</h3>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <img src="/img/clinical-comparison-1.webp" alt="First patient’s smile before treatment on the left and after treatment on the right" width="1200" height="1200" loading="lazy" className="w-full h-auto rounded-2xl" />
-          <img src="/img/clinical-comparison-2.webp" alt="Second patient’s smile before treatment on the left and after treatment on the right" width="1200" height="1200" loading="lazy" className="w-full h-auto rounded-2xl" />
-          <img src="/img/clinic-visit.webp" alt="Dr. Prachi standing beside a patient in the clinic corridor" width="960" height="1280" loading="lazy" className="w-full aspect-square object-contain rounded-2xl bg-[#E8EFEA]" />
+          {galleryPhotos.map(([file, description]) => (
+            <figure key={file} className="relative overflow-hidden rounded-2xl bg-[#E8EFEA]">
+              <img src={`/img/${file}.webp`} alt={description} loading="lazy" className="w-full aspect-square object-contain" />
+              <figcaption className="absolute top-2 left-2 rounded bg-black/70 px-2 py-1 text-xs text-white">Dr Prachi Laddha</figcaption>
+            </figure>
+          ))}
+        </div>
+        <h3 className="font-serif-d text-3xl sm:text-4xl text-[#112F2A] mt-12 mb-6">Clinic videos</h3>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {[1, 2, 3].map((number) => (
+            <video key={number} controls playsInline preload="metadata" aria-label={`Clinic video ${number}`} className="w-full aspect-[3/4] object-contain rounded-2xl bg-black" src={`/videos/clinic/visit-${number}.mp4`} />
+          ))}
         </div>
       </div>
     </section>
