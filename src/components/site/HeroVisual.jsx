@@ -35,9 +35,9 @@ export const HeroVisual = ({ progress }) => {
           <div className="flex flex-wrap gap-2 mb-3">
             <span className="text-xs rounded-lg px-3 py-2 bg-[#164039] text-white">Dental guidance</span>
             <span className="text-xs rounded-lg px-3 py-2 border border-[#D7E4DC] text-[#43615B]">Preventive care</span>
-            <span className="text-xs rounded-lg px-3 py-2 border border-[#D7E4DC] text-[#43615B]">Mon · 10:00 IST</span>
+            <span className="text-xs rounded-lg px-3 py-2 border border-[#D7E4DC] text-[#43615B]">Daily · 10 AM–6 PM IST</span>
           </div>
-          <p className="text-xs text-[#5A746F]">Pick a topic and a time — confirm in one WhatsApp message.</p>
+          <p className="text-xs text-[#5A746F]">20-minute consultations by WhatsApp video call.</p>
         </motion.div>
 
         <motion.div style={{ translateZ: 120 }} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: 1.6, ease }} className="absolute -top-8 -right-2 sm:-right-8 w-28 h-28 sm:w-32 sm:h-32" data-testid="hero-ring-badge">

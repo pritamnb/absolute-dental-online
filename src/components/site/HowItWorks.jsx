@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Reveal, MaskLines, ease } from "./Reveal";
 
 const steps = [
-  ["01", "Pay for your consultation", "Pay ₹199, then choose a general topic and a preferred time in Indian Standard Time."],
+  ["01", "Pay for your consultation", "Choose a preferred time in IST and pay ₹199 for a 20-minute WhatsApp video call."],
   ["02", "Confirm on WhatsApp", "Send your request in one tap. Dr. Prachi's team replies to confirm your slot."],
   ["03", "Receive clear next steps", "Talk it through online and leave with practical guidance — and a clear view of whether you need an in-person visit."],
 ];

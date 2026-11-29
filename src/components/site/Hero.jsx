@@ -25,7 +25,7 @@ export const Hero = () => {
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.05, ease }} className="mt-10 flex flex-wrap gap-3">
             <a href="#booking" data-testid="hero-cta-booking" className="group inline-flex items-center gap-3 rounded-full bg-[#164039] text-[#FAF9F5] pl-7 pr-2 py-2 font-semibold hover:bg-[#0E2924] transition-colors duration-300">
-              Book a consultation
+              Book a consultation · ₹199
               <span className="grid place-items-center w-10 h-10 rounded-full bg-[#C98B3B] transition-transform duration-500 group-hover:rotate-45"><ArrowUpRight className="w-5 h-5" /></span>
             </a>
             <a href="#how" data-testid="hero-cta-how" className="inline-flex items-center rounded-full border border-[#164039]/25 px-7 py-4 font-semibold text-[#164039] hover:bg-[#164039] hover:text-[#FAF9F5] transition-colors duration-300">See how it works</a>
