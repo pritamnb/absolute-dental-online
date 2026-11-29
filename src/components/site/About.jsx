@@ -50,7 +50,7 @@ export const About = () => {
             <MaskLines inView lines={["Meet", <em key="e" className="text-[#164039]">Dr. Prachi Laddha.</em>]} />
           </h2>
           <Reveal delay={0.1} className="space-y-5 text-[#43615B] text-base leading-relaxed">
-            <p>Prachi is an Indian-qualified dentist with more than five years of hands-on clinical experience. She previously ran <strong className="text-[#164039]">Absolute Dental Care in Trimbakeshwar, Nashik</strong>, caring for patients with everyday dental concerns and treatment needs.</p>
+            <p>Prachi is an Indian-qualified dentist with more than five years of hands-on clinical experience. In November 2021, she opened <strong className="text-[#164039]">Absolute Dental Care in Trimbakeshwar, Nashik</strong> and ran the practice until April 2026.</p>
             <p>Her documented clinical experience includes oral examinations and treatment planning, restorative dentistry, root canal treatment, periodontal care, crowns, bridges and preventive oral-health guidance. The online service focuses on consultations, second opinions, preventive guidance and helping you plan any in-person treatment.</p>
           </Reveal>
           <ul className="mt-8 grid sm:grid-cols-2 gap-3" data-testid="about-bio-list">
@@ -69,6 +69,23 @@ export const About = () => {
           </Reveal>
         </div>
       </div>
+      <section id="training" aria-labelledby="training-heading" className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-16 scroll-mt-24">
+        <h3 id="training-heading" className="font-serif-d text-3xl sm:text-4xl text-[#112F2A]">Training &amp; professional development</h3>
+        <ul className="mt-6 grid sm:grid-cols-2 gap-x-10">
+          {[
+            ["March 2020", "Dental Clinical Skill Enhancement Programme", "Dental Excellence Skill Enhancement Course with Dr Shail Jaggi."],
+            ["May–October 2021", "Comprehensive Clinical Dentistry Training & Internship", "Six months at KDC Dental Academy, Rajarajeshwari Nagar, Bangalore."],
+            ["9–11 September 2021", "Mastering Smile Transformations", "A three-day advanced hands-on course in aesthetic dentistry with Dr Kshama Chandan in Pune, India."],
+            ["26 March 2024", "Masterclass in Social Media Marketing for Dentistry", "Conducted by Dr Kshama Chandan."],
+          ].map(([date, title, detail]) => (
+            <li key={title} className="border-t border-[#D7E4DC] py-5">
+              <p className="text-sm font-semibold text-[#43615B]">{date}</p>
+              <h4 className="mt-2 font-serif-d text-2xl text-[#112F2A]">{title}</h4>
+              <p className="mt-2 text-sm leading-relaxed text-[#43615B]">{detail}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
       <section id="recognition" aria-labelledby="recognition-heading" className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-20 scroll-mt-24">
         <div className="grid md:grid-cols-2 overflow-hidden rounded-3xl bg-[#112F2A] text-[#FAF9F5]">
           <div className="p-7 sm:p-12 lg:p-16 self-center">
