@@ -29,6 +29,19 @@ const bio = [
   "Online consultations from India, on Indian Standard Time",
 ];
 
+function GalleryGrid({ photos }) {
+  return (
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {photos.map(([file, description]) => (
+        <figure key={file} className="relative overflow-hidden rounded-2xl bg-[#E8EFEA]">
+          <img src={`/img/${file}.webp`} alt={description} loading="lazy" className="w-full aspect-square object-contain" />
+          <figcaption className="absolute top-2 left-2 rounded bg-black/70 px-2 py-1 text-xs text-white">Dr Prachi Laddha</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 export const About = () => {
   return (
     <section id="about" className="py-24 sm:py-32" data-testid="about-section">
@@ -72,8 +85,8 @@ export const About = () => {
           </Reveal>
         </div>
       </div>
-      <section id="training" aria-labelledby="training-heading" className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-16 scroll-mt-24">
-        <h3 id="training-heading" className="font-serif-d text-3xl sm:text-4xl text-[#112F2A]">Clinical experience &amp; professional development</h3>
+      <details id="training" className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-8 scroll-mt-24">
+        <summary className="cursor-pointer font-serif-d text-2xl text-[#112F2A] py-3">Clinical experience &amp; professional development</summary>
         <ul className="mt-6 grid sm:grid-cols-2 gap-x-10">
           {[
             ["August 2018–August 2019", "Dental intern", "Full-time internship at Pravara Institute of Medical Sciences in Loni, Maharashtra."],
@@ -91,11 +104,11 @@ export const About = () => {
             </li>
           ))}
         </ul>
-      </section>
-      <section id="recognition" aria-labelledby="recognition-heading" className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-20 scroll-mt-24">
+      </details>
+      <details id="recognition" className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-8 scroll-mt-24">
+        <summary className="cursor-pointer font-serif-d text-2xl text-[#112F2A] py-3">Awards &amp; certificates</summary>
         <div className="grid md:grid-cols-2 overflow-hidden rounded-3xl bg-[#112F2A] text-[#FAF9F5]">
           <div className="p-7 sm:p-12 lg:p-16 self-center">
-            <h3 id="recognition-heading" className="font-serif-d text-4xl sm:text-5xl leading-tight">Awards <em className="text-[#E6C38F]">&amp;</em> certificates</h3>
             <dl className="mt-8 divide-y divide-[#E6C38F]/25 border-y border-[#E6C38F]/25">
               {[
                 ["Certificate of Appreciation", "Dr Kshama Chandan"],
@@ -115,23 +128,20 @@ export const About = () => {
             <figcaption className="absolute bottom-4 left-4 rounded bg-[#112F2A]/90 px-3 py-2 text-sm text-white">Dr Prachi Laddha</figcaption>
           </figure>
         </div>
-      </section>
+      </details>
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-16">
         <h3 className="font-serif-d text-3xl sm:text-4xl text-[#112F2A] mb-6">Clinic photo gallery</h3>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {galleryPhotos.map(([file, description]) => (
-            <figure key={file} className="relative overflow-hidden rounded-2xl bg-[#E8EFEA]">
-              <img src={`/img/${file}.webp`} alt={description} loading="lazy" className="w-full aspect-square object-contain" />
-              <figcaption className="absolute top-2 left-2 rounded bg-black/70 px-2 py-1 text-xs text-white">Dr Prachi Laddha</figcaption>
-            </figure>
-          ))}
-        </div>
-        <h3 className="font-serif-d text-3xl sm:text-4xl text-[#112F2A] mt-12 mb-6">Clinic videos</h3>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {[1, 2, 3].map((number) => (
-            <video key={number} controls playsInline preload="metadata" aria-label={`Clinic video ${number}`} className="w-full aspect-[3/4] object-contain rounded-2xl bg-black" src={`/videos/clinic/visit-${number}.mp4`} />
-          ))}
-        </div>
+        <GalleryGrid photos={galleryPhotos.slice(0, 3)} />
+        <details className="mt-6">
+          <summary className="cursor-pointer py-3 font-semibold text-[#164039]">View more clinic photos and videos</summary>
+          <GalleryGrid photos={galleryPhotos.slice(3)} />
+          <h3 className="font-serif-d text-3xl sm:text-4xl text-[#112F2A] mt-12 mb-6">Clinic videos</h3>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[1, 2, 3].map((number) => (
+              <video key={number} controls playsInline preload="metadata" aria-label={`Clinic video ${number}`} className="w-full aspect-[3/4] object-contain rounded-2xl bg-black" src={`/videos/clinic/visit-${number}.mp4`} />
+            ))}
+          </div>
+        </details>
       </div>
     </section>
   );

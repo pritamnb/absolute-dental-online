@@ -10,6 +10,7 @@ export const faqs = [
   ["Where is the dentist based?", "Dr. Prachi provides online consultations from India. Appointment times are in Indian Standard Time (IST)."],
   ["Are the Google reviews for this online service?", "No. The reviews are for her in-person practice, Absolute Dental Care in Trimbakeshwar, Nashik."],
   ["How much will an appointment cost?", "An online consultation costs ₹199."],
+  ["How do I ask about rescheduling or a refund?", "Message the clinic on WhatsApp with your appointment details and payment reference so the team can review your request."],
   ["Can I upload pictures of my teeth?", "If photos would help, Dr. Prachi will let you know during your consultation how to share them. Please don't post dental photos or health details in public comments."],
 ];
 

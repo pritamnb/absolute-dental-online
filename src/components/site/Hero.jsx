@@ -4,7 +4,7 @@ import { ArrowUpRight, Sparkles } from "lucide-react";
 import { MaskLines, ease } from "./Reveal";
 import { HeroVisual } from "./HeroVisual";
 
-const trust = ["5+ years clinical experience", "Based in India · IST", "Formerly at Absolute Dental Care"];
+const trust = ["5+ years clinical experience", "Formerly at Absolute Dental Care"];
 
 export const Hero = () => {
   const ref = useRef(null);
@@ -21,7 +21,7 @@ export const Hero = () => {
             <MaskLines delay={0.25} lines={["A healthier", "smile starts", <span key="c" className="italic text-[#164039]">with a <span className="text-[#C98B3B]">conversation.</span></span>]} />
           </h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.9, ease }} className="mt-9 max-w-xl text-base sm:text-lg leading-relaxed text-[#38534E]" data-testid="hero-intro">
-            From her years caring for patients at Absolute Dental Care in Trimbakeshwar to online consultations across India, Dr. Prachi Laddha believes every patient deserves time, clarity and reassurance.
+            Talk through your dental concern with Dr Prachi Laddha, BDS, in a 20-minute WhatsApp video call. Consultations are available daily, 10 am–8 pm IST.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.05, ease }} className="mt-10 flex flex-wrap gap-3">
             <a href="#booking" data-testid="hero-cta-booking" className="group inline-flex items-center gap-3 rounded-full bg-[#164039] text-[#FAF9F5] pl-7 pr-2 py-2 font-semibold hover:bg-[#0E2924] transition-colors duration-300">
@@ -32,6 +32,7 @@ export const Hero = () => {
           </motion.div>
           <motion.ul initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1.3 }} className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-sm text-[#43615B]" data-testid="hero-trust">
             {trust.map((t) => (<li key={t} className="flex items-center gap-2"><Sparkles className="w-3.5 h-3.5 text-[#C98B3B]" />{t}</li>))}
+            <li><a href="https://dciindia.gov.in/DentistDetails.aspx" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Verify registration A-42176</a></li>
           </motion.ul>
         </motion.div>
         <div className="lg:col-span-5"><HeroVisual progress={scrollYProgress} /></div>

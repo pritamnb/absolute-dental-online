@@ -36,9 +36,9 @@ function App() {
         <Marquee />
         <Services />
         <HowItWorks />
+        <Booking />
         <About />
         <Reviews />
-        <Booking />
         <Faq />
         <Signup />
         <FinalCta />

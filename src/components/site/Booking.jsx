@@ -31,7 +31,7 @@ export const Booking = () => {
             <MaskLines inView lines={["Book your", <em key="e" className="text-[#164039]">consultation.</em>]} />
           </h2>
           <Reveal delay={0.1} className="mt-6 space-y-4 text-[#43615B] leading-relaxed">
-            <p>Choose a preferred date and time, then pay ₹199 and send your request. Dr Prachi’s team confirms your appointment on WhatsApp.</p>
+            <p>Pay ₹199, choose a preferred date and time, then send your request. Dr Prachi’s team confirms your appointment on WhatsApp.</p>
             <p>Consultation hours are 10 AM–8 PM IST every day. Dr Prachi will video-call you on WhatsApp at your confirmed time. Prefer to message directly? WhatsApp <strong className="text-[#164039]">{WHATSAPP_DISPLAY}</strong>.</p>
           </Reveal>
           <Reveal delay={0.15} className="mt-8 rounded-2xl bg-[#F4EADB] border border-[#E6D3B5] px-5 py-4 text-sm text-[#6B4F28]"><strong>Dental emergency?</strong> Severe swelling, trauma, uncontrolled bleeding or difficulty breathing needs immediate local care — please don't wait for an online appointment.</Reveal>
@@ -45,6 +45,8 @@ export const Booking = () => {
             </div>
             <p className="text-sm text-[#5A746F] mt-2">₹199 · 20-minute WhatsApp video consultation</p>
 
+            {!payment ? <ConsultationCheckout onVerified={setPayment} /> : <>
+            <p className="mt-4 text-sm">{payment.test_mode ? "Test payment verified. Appointment requests are available with live payments." : "Payment verified."}</p>
             <div className="grid sm:grid-cols-2 gap-3 mt-6">
               <label className="text-sm font-semibold">Preferred date
                 <input type="date" min={today} value={date} onChange={event => { setDate(event.target.value); setSlot(""); }} className="block w-full border rounded-xl p-3 mt-2" />
@@ -56,8 +58,6 @@ export const Booking = () => {
                 </select>
               </label>
             </div>
-            {!payment ? <ConsultationCheckout onVerified={setPayment} /> : <>
-            <p className="mt-4 text-sm">{payment.test_mode ? "Test payment verified. Appointment requests are available with live payments." : "Payment verified."}</p>
             <p className="mt-8 mb-3 text-sm font-semibold text-[#183933]">What would you like guidance about?</p>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Topics">
               {topics.map((t) => (
@@ -70,6 +70,7 @@ export const Booking = () => {
             </a>}
             {!payment.test_mode && <p className="mt-5 text-xs text-[#6E8782]" data-testid="booking-note">Select a future date and time to send your request on WhatsApp. Please keep detailed health information for the consultation itself.</p>}
             </>}
+            <a href={waLink("Hello, I have a question about rescheduling or refunds.")} className="mt-5 inline-block text-sm text-[#164039] underline underline-offset-4">Ask about rescheduling or refunds</a>
           </div>
         </Reveal>
       </div>
