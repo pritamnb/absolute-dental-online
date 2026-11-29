@@ -4,6 +4,8 @@ Website for Dr. Prachi Laddha, BDS: online dental consultations, booking via Wha
 
 Rebuilt from the Emergent project "Welcome Page 315" (Prachis Website workspace) as a plain Vite + React + Tailwind site, so it can be hosted on any static host with PHP (Hostinger).
 
+Live (temporary Hostinger domain): https://rich-teal-dolphin-47.hostingersite.com
+
 ## Develop
 
 ```bash
