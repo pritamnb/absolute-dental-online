@@ -11,7 +11,7 @@ export const faqs = [
   ["Are the Google reviews for this online service?", "No. The reviews are for her in-person practice, Absolute Dental Care in Trimbakeshwar, Nashik."],
   ["How much will an appointment cost?", "An online consultation costs ₹199."],
   ["How do I ask about rescheduling or a refund?", "Message the clinic on WhatsApp with your appointment details and payment reference so the team can review your request."],
-  ["Do I need photos or an X-ray for the call?", "Both are optional. The photo and X-ray guide in the booking section shows how to take a clear picture. If you already have an X-ray or report, keep it handy. Dr Prachi will explain how to share it if needed."],
+  ["Do I need photos or an X-ray for the call?", "Both are optional. After booking, you can send an existing X-ray to the clinic on WhatsApp before your call."],
 ];
 
 export const Faq = () => (

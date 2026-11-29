@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 import { Reveal, MaskLines, ease } from "./Reveal";
 
 const steps = [
-  ["01", "Pay for your consultation", "Pay ₹199 to start booking your 20-minute WhatsApp video consultation."],
-  ["02", "Confirm on WhatsApp", "Choose a preferred date and time in IST, then send your request on WhatsApp. During clinic hours (10 am–8 pm IST daily), the team replies within 30 minutes to arrange your appointment."],
-  ["03", "Receive clear next steps", "Talk it through online and leave with practical guidance — and a clear view of whether you need an in-person visit."],
+  ["01", "Pay for your consultation", "Pay ₹199 online."],
+  ["02", "Confirm on WhatsApp", "Send your preferred time. The clinic confirms by message."],
+  ["03", "Receive clear next steps", "Discuss your concern and whether you need an in-person visit."],
 ];
 
 export const HowItWorks = () => (
@@ -18,9 +18,9 @@ export const HowItWorks = () => (
         <Reveal delay={0.1} className="mt-8 rounded-[28px] bg-[#164039] px-7 py-8 text-[#FAF9F5]">
           <h3 className="font-serif-d text-3xl">Why choose a video call?</h3>
           <ul className="mt-5 space-y-4 text-[#E8EFEA]">
-            <li><strong>Speak from home.</strong> Show Dr Prachi what’s bothering you over WhatsApp and ask questions as you go.</li>
-            <li><strong>Fit it around your day.</strong> Choose a preferred time between 10 am and 8 pm IST, including weekends.</li>
-            <li><strong>Know the fee upfront.</strong> ₹199 covers a 20-minute conversation with Dr Prachi about your next steps.</li>
+            <li>Talk to Dr Prachi from home.</li>
+            <li>Evening and weekend appointments.</li>
+            <li>₹199 for a 20-minute call.</li>
           </ul>
           <a href="#booking" className="mt-6 inline-block font-semibold text-[#F0D3A4] underline underline-offset-4">Book a video consultation</a>
         </Reveal>
@@ -35,9 +35,6 @@ export const HowItWorks = () => (
             </div>
           </motion.div>
         ))}
-        <Reveal className="rounded-[24px] bg-[#164039] text-[#E8EFEA] p-7 sm:p-8 text-sm leading-relaxed" data-testid="care-note">
-          <strong className="text-[#F0D3A4]">Important:</strong> Online information cannot replace an in-person examination. Severe swelling, trauma, uncontrolled bleeding, breathing difficulties or other urgent symptoms require immediate local medical or dental care.
-        </Reveal>
       </div>
     </div>
   </section>

@@ -26,28 +26,32 @@ export const Booking = () => {
     <section id="booking" className="py-24 sm:py-32" data-testid="booking-section">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-14 items-start">
         <div className="lg:col-span-5">
-          <Reveal><div className="eyebrow mb-6">Book a consultation</div></Reveal>
           <h2 className="font-serif-d text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.04] text-[#112F2A]">
             <MaskLines inView lines={["Book your", <em key="e" className="text-[#164039]">consultation.</em>]} />
           </h2>
           <Reveal delay={0.1} className="mt-6 space-y-4 text-[#43615B] leading-relaxed">
-            <p>Pay ₹199, choose a preferred date and time, then send your request. During consultation hours, the clinic replies on WhatsApp within 30 minutes to arrange your appointment.</p>
-            <p>Consultation hours are 10 AM–8 PM IST every day. Dr Prachi will video-call you on WhatsApp at your confirmed time.</p>
-            <p>Need an earlier call? <a href={waLink("Hello, is an earlier dental consultation available?")} className="font-semibold text-[#164039] underline underline-offset-4">Ask Dr Prachi on WhatsApp</a>. Depending on your concern and her availability, she may be able to call sooner.</p>
+            <p>Choose your time after payment. The clinic replies within 30 minutes during consultation hours (daily, 10 am–8 pm IST).</p>
+            <p>Need an earlier call? <a href={waLink("Hello, is an earlier dental consultation available?")} className="font-semibold underline underline-offset-4">Check availability on WhatsApp</a>.</p>
           </Reveal>
           <details id="photo-guide" className="mt-6 scroll-mt-24 rounded-2xl border border-[#CEDDD5] bg-[#F2F6F3] px-5 text-[#183933]">
-            <summary className="cursor-pointer py-5 font-semibold">Prepare for your call · Photo &amp; X-ray guide</summary>
-            <div className="border-t border-[#CEDDD5] py-5 text-sm leading-relaxed">
-              <p>You can book with just your phone. If there’s something you’d like to show Dr Prachi, choose the view that shows it best.</p>
-              <dl className="mt-4 space-y-3">
-                <div><dt className="font-semibold">Front teeth or smile</dt><dd>Face a window, hold the phone at mouth level and smile naturally. For a bite question, take another photo with your teeth gently together.</dd></div>
-                <div><dt className="font-semibold">Left or right side</dt><dd>Turn slightly and gently draw your cheek aside if comfortable. Tap the tooth or gum on your screen to focus.</dd></div>
-                <div><dt className="font-semibold">Upper or lower teeth</dt><dd>Open only as far as feels comfortable. Angle the camera up for upper teeth or down for lower teeth. Skip any view that hurts.</dd></div>
-                <div><dt className="font-semibold">Already have a dental X-ray?</dt><dd>Keep the original image or PDF handy, with its date and any report. There’s no need to get a new X-ray for this call.</dd></div>
-              </dl>
-              <p className="mt-4">Check that the area is sharp and well lit. Keep photos on your phone until Dr Prachi tells you how to share them during your consultation.</p>
+            <summary className="cursor-pointer py-5 font-semibold">Prepare for your call · Photo guide</summary>
+            <div className="border-t border-[#CEDDD5] py-4 text-sm">
+              <p>Face a window and tap to focus. Choose the angle that shows your concern comfortably.</p>
+              <div className="mt-4 grid grid-cols-3 gap-2">
+                {["Front teeth", "Side teeth", "Lower teeth"].map((view, i) => (
+                  <figure key={view}>
+                    <img src={`/img/photo-angle-${i}.webp`} width="400" height="400" loading="lazy" alt={`Example photo of ${view.toLowerCase()}`} className="w-full rounded-xl" />
+                    <figcaption className="mt-2 font-semibold">{view}</figcaption>
+                  </figure>
+                ))}
+              </div>
             </div>
           </details>
+          <div className="mt-5 text-sm leading-relaxed text-[#183933]">
+            <h3 className="font-semibold">Already have a dental X-ray?</h3>
+            <p>After booking, attach the image or PDF in the clinic’s WhatsApp chat before your consultation. This is optional.</p>
+            <a href={waLink("Hello Dr Prachi, I have booked a consultation and would like to share my existing dental X-ray.")} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-semibold underline underline-offset-4">Send my X-ray on WhatsApp</a>
+          </div>
           <Reveal delay={0.15} className="mt-8 rounded-2xl bg-[#F4EADB] border border-[#E6D3B5] px-5 py-4 text-sm text-[#6B4F28]"><strong>Dental emergency?</strong> Severe swelling, trauma, uncontrolled bleeding or difficulty breathing needs immediate local care — please don't wait for an online appointment.</Reveal>
         </div>
 
@@ -82,7 +86,7 @@ export const Booking = () => {
             {!payment.test_mode && validTime && <a href={waLink(message)} target="_blank" rel="noopener noreferrer" data-testid="booking-whatsapp-button" className="group mt-8 w-full inline-flex items-center justify-center gap-3 rounded-full bg-[#164039] text-white py-4 font-semibold hover:bg-[#0E2924] transition-colors duration-300">
               Send request on WhatsApp <ArrowUpRight className="w-5 h-5 transition-transform duration-500 group-hover:rotate-45" />
             </a>}
-            {!payment.test_mode && <p className="mt-5 text-xs text-[#6E8782]" data-testid="booking-note">Select a future date and time to send your request on WhatsApp. Please keep detailed health information for the consultation itself.</p>}
+            {!payment.test_mode && <p className="mt-5 text-xs text-[#6E8782]" data-testid="booking-note">Select a future date and time to send your request on WhatsApp.</p>}
             </>}
           </div>
         </Reveal>

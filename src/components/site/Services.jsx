@@ -25,7 +25,7 @@ export const Services = () => (
           </h2>
         </div>
         <Reveal delay={0.15} className="lg:col-span-4 lg:col-start-9">
-          <p className="text-base sm:text-lg text-[#43615B] leading-relaxed">Tell Dr Prachi what you’ve noticed. In one video call, talk through what you can do at home and how soon to see a dentist in person.</p>
+          <p className="text-base sm:text-lg text-[#43615B] leading-relaxed">Find out what to do at home and when to see a dentist.</p>
         </Reveal>
       </div>
 
@@ -36,7 +36,7 @@ export const Services = () => (
           <div className="relative h-full min-h-[340px] p-7 sm:p-9 flex flex-col justify-end text-[#FAF9F5]">
             <Tag light>Tooth pain</Tag>
             <h3 className="font-serif-d text-3xl sm:text-4xl mt-3 mb-3">Toothache or sensitivity?</h3>
-            <p className="max-w-md text-[#DCE6E1] text-sm sm:text-base">Does a tooth hurt when you bite or sip something cold? Describe when it started and what sets it off. Dr Prachi can help you decide your next step.</p>
+            <p className="max-w-md text-[#DCE6E1] text-sm sm:text-base">Pain when you bite or sip something cold? Find out how soon to get it checked.</p>
           </div>
         </Card>
 
