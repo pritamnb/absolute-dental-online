@@ -38,13 +38,13 @@ function App() {
       <Nav />
       <main id="top">
         <Hero />
+        <Reviews />
         <VideoBenefits />
         <Services />
         <HowItWorks />
         <Booking />
         <Marquee />
         <About />
-        <Reviews />
         <Faq />
         <Signup />
         <FinalCta />

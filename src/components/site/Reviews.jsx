@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Star } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play, Star } from "lucide-react";
 
 const googleListing = "https://share.google/rtrzV4gHhqDq3qoxO";
 const feedback = [
@@ -11,13 +11,32 @@ const feedback = [
 
 export const Reviews = () => {
   const [index, setIndex] = useState(0);
-  const current = feedback[index];
+  const [rotation, setRotation] = useState(null);
+  const [reduced, setReduced] = useState(true);
+  const [hovered, setHovered] = useState(false);
+  const playing = rotation ?? !reduced;
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (!playing || hovered) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setIndex(i => (i + 1) % feedback.length);
+    }, 8000);
+    return () => window.clearInterval(timer);
+  }, [playing, hovered]);
   const move = (step) => setIndex(i => (i + step + feedback.length) % feedback.length);
   const control = "grid h-11 w-11 place-items-center rounded-full border border-white/40 hover:bg-white/10 focus-visible:outline-2";
 
   return (
     <section id="reviews" aria-labelledby="reviews-heading" className="bg-[#0E2924] py-16 text-[#FAF9F5] sm:py-24" data-testid="reviews-section">
-      <div className="mx-auto grid max-w-[1320px] gap-8 px-5 sm:px-8 lg:grid-cols-2 lg:items-center">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <div>
           <h2 id="reviews-heading" className="font-serif-d text-4xl tracking-tight sm:text-5xl">Her track record, <em className="text-[#E6C38F]">in patients’ words</em></h2>
           <p className="mt-4 text-[#C9D6D1]">Feedback from in-person visits to Absolute Dental Care, Trimbakeshwar.</p>
@@ -26,14 +45,24 @@ export const Reviews = () => {
           </a>
           <p className="mt-1 text-xs text-[#B9CBC4]">Rating recorded in November 2026.</p>
         </div>
-        <div role="region" aria-roledescription="carousel" aria-label="Clinic feedback" className="rounded-3xl border border-white/15 bg-[#164039] p-6 sm:p-9">
-          <div aria-live="polite" aria-atomic="true" className="min-h-40">
-            <p className="font-serif-d text-2xl leading-snug sm:text-3xl">{current.summary ? current.text : `“${current.text}”`}</p>
-            <a href={current.href} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block text-sm text-[#D6E3DD] underline underline-offset-4">{current.source}</a>
+        <div role="region" aria-roledescription="carousel" aria-label="Clinic feedback" className="mt-8"
+          onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
+          onFocusCapture={event => { if (event.target.matches(":focus-visible")) setRotation(false); }}>
+          <div aria-live={playing ? "off" : "polite"} className="grid gap-5 md:grid-cols-3">
+            {[0, 1, 2].map(offset => {
+              const item = feedback[(index + offset) % feedback.length];
+              return (
+                <article key={offset} className={`flex-col justify-between rounded-[28px] p-7 sm:p-8 min-h-[240px] ${offset ? "hidden md:flex" : "flex"} ${offset === 1 ? "bg-[#C98B3B] text-[#0E2924]" : "bg-[#164039]"}`}>
+                  <p className="font-serif-d text-2xl leading-snug">{item.summary ? item.text : `“${item.text}”`}</p>
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" className="mt-6 text-sm underline underline-offset-4">{item.source}</a>
+                </article>
+              );
+            })}
           </div>
           <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-4">
             <span className="text-sm text-[#D6E3DD]">{index + 1} of {feedback.length}</span>
             <div className="flex gap-2">
+              <button type="button" aria-label={playing ? "Pause reviews" : "Play reviews"} className={control} onClick={() => setRotation(!playing)}>{playing ? <Pause size={18} /> : <Play size={18} />}</button>
               <button type="button" aria-label="Previous feedback" className={control} onClick={() => move(-1)}><ArrowLeft size={18} /></button>
               <button type="button" aria-label="Next feedback" className={control} onClick={() => move(1)}><ArrowRight size={18} /></button>
             </div>
