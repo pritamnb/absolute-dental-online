@@ -1,5 +1,5 @@
 import profilePortrait from "../../assets/dr-prachi-portrait.webp";
-import { GraduationCap, Stethoscope, BadgeCheck, Instagram, Linkedin, Youtube } from "lucide-react";
+import { GraduationCap, Stethoscope, Award, Heart, BadgeCheck, Instagram, Linkedin, Youtube } from "lucide-react";
 import { Reveal, MaskLines } from "./Reveal";
 
 const galleryPhotos = [
@@ -50,9 +50,14 @@ export const About = () => {
           <h2 className="font-serif-d text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.04] text-[#112F2A] mb-8">
             <MaskLines inView lines={["Meet", <em key="e" className="text-[#164039]">Dr. Prachi Laddha.</em>]} />
           </h2>
-          <p className="max-w-lg text-lg leading-relaxed text-[#43615B]">Dr Prachi founded Absolute Dental Care, where she treated patients with tooth pain, gum problems and damaged teeth. On your call, she’ll help you understand your options and when to see a dentist in person.</p>
+          <p className="max-w-lg text-lg leading-relaxed text-[#43615B]">Dr Prachi has cared for patients with tooth pain, gum problems and damaged teeth. On your call, she’ll help you understand your options and when to see a dentist in person.</p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2" data-testid="about-bio-list">
-            {[[Stethoscope, "5+ years", "Caring for dental patients"], [GraduationCap, "Bachelor of Dental Surgery", "Rural Dental College, Loni"]].map(([Icon, title, detail]) => (
+            {[
+              [Stethoscope, "5+ years", "Caring for dental patients"],
+              [GraduationCap, "Bachelor of Dental Surgery", "Rural Dental College, Loni"],
+              [Award, "6 months of clinical training", "Hands-on dentistry at KDC Dental Academy, Bengaluru"],
+              [Heart, "Two family firsts", "The first doctor in her family and the first to open her own clinic, Absolute Dental Care."],
+            ].map(([Icon, title, detail]) => (
               <li key={title} className="rounded-2xl border border-[#D7E4DC] p-5">
                 <Icon aria-hidden="true" className="mb-3 h-6 w-6 text-[#43615B]" />
                 <strong className="block text-lg">{title}</strong>
