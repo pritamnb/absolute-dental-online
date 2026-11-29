@@ -49,10 +49,11 @@ export const About = () => {
         </div>
       </div>
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-16">
-        <h3 className="font-serif-d text-3xl sm:text-4xl text-[#112F2A] mb-6">Before and after in-person treatment</h3>
-        <div className="grid sm:grid-cols-2 gap-5">
+        <h3 className="font-serif-d text-3xl sm:text-4xl text-[#112F2A] mb-6">Clinic photo gallery</h3>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           <img src="/img/clinical-comparison-1.webp" alt="First patient’s smile before treatment on the left and after treatment on the right" width="1200" height="1200" loading="lazy" className="w-full h-auto rounded-2xl" />
           <img src="/img/clinical-comparison-2.webp" alt="Second patient’s smile before treatment on the left and after treatment on the right" width="1200" height="1200" loading="lazy" className="w-full h-auto rounded-2xl" />
+          <img src="/img/clinic-visit.webp" alt="Dr. Prachi standing beside a patient in the clinic corridor" width="960" height="1280" loading="lazy" className="w-full aspect-square object-contain rounded-2xl bg-[#E8EFEA]" />
         </div>
       </div>
     </section>
