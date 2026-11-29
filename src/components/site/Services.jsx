@@ -2,10 +2,11 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, ShieldAlert } from "lucide-react";
 import { Reveal, MaskLines } from "./Reveal";
 
-const Card = ({ className = "", children, delay = 0, testId }) => (
+const Card = ({ className = "", children, delay = 0, testId, bookingLabel }) => (
   <Reveal delay={delay} className={className}>
     <motion.article whileHover={{ y: -6 }} transition={{ type: "spring", stiffness: 220, damping: 20 }} className="group relative h-full rounded-[28px] overflow-hidden border border-[#E2EAE5]" data-testid={testId}>
       {children}
+      {bookingLabel && <a href="#booking" aria-label={bookingLabel} className="absolute inset-0 z-10 rounded-[28px] focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-[#C98B3B]" />}
     </motion.article>
   </Reveal>
 );
@@ -30,17 +31,18 @@ export const Services = () => (
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:auto-rows-[minmax(340px,auto)]">
-        <Card className="md:col-span-7 md:row-span-1" testId="service-card-concerns">
+        <Card className="md:col-span-7 md:row-span-1" bookingLabel="Book a consultation for tooth pain" testId="service-card-concerns">
           <img src="/img/talk.jpg" alt="A dentist talking calmly with a patient" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-105" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0E2924] via-[#0E2924]/60 to-transparent" />
           <div className="relative h-full min-h-[340px] p-7 sm:p-9 flex flex-col justify-end text-[#FAF9F5]">
             <Tag light>Tooth pain</Tag>
             <h3 className="font-serif-d text-3xl sm:text-4xl mt-3 mb-3">Toothache or sensitivity?</h3>
             <p className="max-w-md text-[#DCE6E1] text-sm sm:text-base">Pain when you bite or sip something cold? Find out how soon to get it checked.</p>
+            <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold">Book a consultation <ArrowUpRight size={16} /></span>
           </div>
         </Card>
 
-        <Card className="md:col-span-5" delay={0.1} testId="service-card-oral-health">
+        <Card className="md:col-span-5" delay={0.1} bookingLabel="Book a consultation for gum care" testId="service-card-oral-health">
           <div className="relative h-full min-h-[340px] bg-[#E8EFEA] grid grid-cols-5">
             <div className="col-span-3 p-7 sm:p-8 flex flex-col">
               <Tag>Gum care</Tag>
@@ -53,7 +55,7 @@ export const Services = () => (
           </div>
         </Card>
 
-        <Card className="md:col-span-5" delay={0.05} testId="service-card-next-visit">
+        <Card className="md:col-span-5" delay={0.05} bookingLabel="Book a consultation for a second opinion" testId="service-card-next-visit">
           <div className="relative h-full min-h-[300px] bg-white p-7 sm:p-9 flex flex-col">
             <div className="flex items-start justify-between">
               <Tag>Treatment options</Tag>

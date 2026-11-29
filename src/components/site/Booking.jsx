@@ -1,7 +1,7 @@
 import { ConsultationCheckout } from "./ConsultationCheckout";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Camera } from "lucide-react";
 import { Reveal, MaskLines } from "./Reveal";
 import { waLink } from "./contact";
 
@@ -33,20 +33,20 @@ export const Booking = () => {
             <p>Choose your time after payment. The clinic replies within 30 minutes during consultation hours (daily, 10 am–8 pm IST).</p>
             <p>Need an earlier call? <a href={waLink("Hello, is an earlier dental consultation available?")} className="font-semibold underline underline-offset-4">Check availability on WhatsApp</a>.</p>
           </Reveal>
-          <details id="photo-guide" className="mt-6 scroll-mt-24 rounded-2xl border border-[#CEDDD5] bg-[#F2F6F3] px-5 text-[#183933]">
-            <summary className="cursor-pointer py-5 font-semibold">Prepare for your call · Photo guide</summary>
+          <section aria-labelledby="photo-guide-title" id="photo-guide" className="mt-6 scroll-mt-24 rounded-2xl border border-[#CEDDD5] bg-[#F2F6F3] px-5 text-[#183933]">
+            <h3 id="photo-guide-title" className="flex items-center gap-3 py-4 text-lg font-semibold tracking-tight"><Camera aria-hidden="true" size={22} /> Your pre-call photo guide</h3>
             <div className="border-t border-[#CEDDD5] py-4 text-sm">
               <p>Face a window and tap to focus. Choose the angle that shows your concern comfortably.</p>
               <div className="mt-4 grid grid-cols-3 gap-2">
                 {["Front teeth", "Side teeth", "Lower teeth"].map((view, i) => (
                   <figure key={view}>
-                    <img src={`/img/photo-angle-${i}.webp`} width="400" height="400" loading="lazy" alt={`Example photo of ${view.toLowerCase()}`} className="w-full rounded-xl" />
+                    <img src={`/img/photo-angle-${i}.webp`} width="400" height="400" loading="lazy" alt={`Example photo of ${view.toLowerCase()}`} className="aspect-square w-full rounded-xl object-cover" />
                     <figcaption className="mt-2 font-semibold">{view}</figcaption>
                   </figure>
                 ))}
               </div>
             </div>
-          </details>
+          </section>
           <div className="mt-5 text-sm leading-relaxed text-[#183933]">
             <h3 className="font-semibold">Already have a dental X-ray?</h3>
             <p>After booking, attach the image or PDF in the clinic’s WhatsApp chat before your consultation. This is optional.</p>

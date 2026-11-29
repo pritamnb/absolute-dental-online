@@ -1,5 +1,5 @@
 import profilePortrait from "../../assets/dr-prachi-portrait.webp";
-import { Check, Instagram, Linkedin, Youtube } from "lucide-react";
+import { GraduationCap, Stethoscope, BadgeCheck, Instagram, Linkedin, Youtube } from "lucide-react";
 import { Reveal, MaskLines } from "./Reveal";
 
 const galleryPhotos = [
@@ -20,13 +20,6 @@ const galleryPhotos = [
   ["gallery/clinic-portrait", "A patient in glasses beside his dentist"],
   ["gallery/car-vest", "A young patient in a patterned vest in the dental chair"],
   ["gallery/examination", "A chairside examination under the dental light"],
-];
-
-const bio = [
-  "Bachelor of Dental Surgery (BDS), Rural Dental College, Pravara Institute of Medical Sciences, Loni (2020)",
-  "More than 5 years of hands-on clinical experience",
-  "Practised at Absolute Dental Care, Trimbakeshwar, Maharashtra",
-  "Online consultations from India, on Indian Standard Time",
 ];
 
 function GalleryGrid({ photos }) {
@@ -58,35 +51,30 @@ export const About = () => {
         </Reveal>
 
         <div className="lg:col-span-6 lg:col-start-7">
-          <Reveal><div className="eyebrow mb-6">Your dentist, your conversation</div></Reveal>
           <h2 className="font-serif-d text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.04] text-[#112F2A] mb-8">
             <MaskLines inView lines={["Meet", <em key="e" className="text-[#164039]">Dr. Prachi Laddha.</em>]} />
           </h2>
-          <Reveal delay={0.1} className="space-y-5 text-[#43615B] text-base leading-relaxed">
-            <p>Prachi is an Indian-qualified dentist with more than five years of hands-on clinical experience. In November 2021, she opened <strong className="text-[#164039]">Absolute Dental Care in Trimbakeshwar, Nashik</strong> and ran the practice until April 2026.</p>
-            <p>Her documented clinical experience includes oral examinations and treatment planning, restorative dentistry, root canal treatment, periodontal care, crowns, bridges and preventive oral-health guidance. The online service focuses on consultations, second opinions, preventive guidance and helping you plan any in-person treatment.</p>
-          </Reveal>
-          <ul className="mt-8 grid sm:grid-cols-2 gap-3" data-testid="about-bio-list">
-            {bio.map((b, i) => (
-              <Reveal key={b} delay={0.05 * i} className="flex gap-3 rounded-2xl bg-[#E8EFEA] p-4 text-sm text-[#183933]">
-                <Check className="w-4 h-4 mt-0.5 shrink-0 text-[#C98B3B]" />{b}
-              </Reveal>
+          <p className="max-w-lg text-lg leading-relaxed text-[#43615B]">Talk through tooth pain, gum concerns or a treatment plan with the founder of Absolute Dental Care.</p>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2" data-testid="about-bio-list">
+            {[[GraduationCap, "BDS", "Rural Dental College, Loni"], [Stethoscope, "5+ years", "Hands-on clinical experience"]].map(([Icon, title, detail]) => (
+              <li key={title} className="rounded-2xl border border-[#D7E4DC] p-5">
+                <Icon aria-hidden="true" className="mb-3 h-6 w-6 text-[#43615B]" />
+                <strong className="block text-lg">{title}</strong>
+                <span className="text-sm text-[#43615B]">{detail}</span>
+              </li>
             ))}
           </ul>
-          <Reveal className="mt-8 border-l-2 border-[#C98B3B] pl-5 text-sm text-[#43615B] leading-relaxed" data-testid="about-registration-note">
-            <p>Dr Prachi completed her BDS examination in June 2018 at Rural Dental College, Loni. Pravara Institute of Medical Sciences conferred her Bachelor of Dental Surgery degree on 3 March 2020.</p>
-            <p className="mt-3">Dr Prachi Deepak Laddha’s Maharashtra State Dental Council registration number is <strong>A-42176</strong>. You can look up her record by number in the <a href="https://dciindia.gov.in/DentistDetails.aspx" className="font-semibold text-[#164039] underline underline-offset-2">Indian Dentists Register</a>.</p>
-            <p className="mt-3">Dr. Prachi is also on the UK Overseas Registration Examination (ORE) candidate pathway; this is not UK General Dental Council registration.</p>
-          </Reveal>
+          <a href="https://dciindia.gov.in/DentistDetails.aspx" className="mt-4 flex items-center gap-3 rounded-2xl bg-[#E8EFEA] p-4 text-sm font-semibold text-[#164039]" data-testid="about-registration-note"><BadgeCheck aria-hidden="true" /> Verify Maharashtra registration A-42176 <span aria-hidden="true">↗</span></a>
           <Reveal className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm font-semibold text-[#164039]">
-            <a href="https://in.linkedin.com/in/dr-prachi-laddha-2a4687233" target="_blank" rel="noopener noreferrer" className="link-u pb-1 inline-flex items-center gap-2"><Linkedin className="w-4 h-4" />Dr Prachi on LinkedIn</a>
-            <a href="https://www.instagram.com/absolutedentalcare2021/" target="_blank" rel="noopener noreferrer" className="link-u pb-1 inline-flex items-center gap-2" data-testid="about-instagram-link"><Instagram className="w-4 h-4" />Explore Prachi's clinical work</a>
-            <a href="https://www.youtube.com/@dr.prachiladdha" target="_blank" rel="noopener noreferrer" className="link-u pb-1 inline-flex items-center gap-2" data-testid="about-youtube-link"><Youtube className="w-4 h-4" />Watch dental education videos</a>
+            <a href="https://in.linkedin.com/in/dr-prachi-laddha-2a4687233" target="_blank" rel="noopener noreferrer" className="link-u pb-1 inline-flex items-center gap-2"><Linkedin className="w-4 h-4" />LinkedIn</a>
+            <a href="https://www.instagram.com/absolutedentalcare2021/" target="_blank" rel="noopener noreferrer" className="link-u pb-1 inline-flex items-center gap-2" data-testid="about-instagram-link"><Instagram className="w-4 h-4" />Instagram</a>
+            <a href="https://www.youtube.com/@dr.prachiladdha" target="_blank" rel="noopener noreferrer" className="link-u pb-1 inline-flex items-center gap-2" data-testid="about-youtube-link"><Youtube className="w-4 h-4" />YouTube</a>
           </Reveal>
         </div>
       </div>
       <details id="training" className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-8 scroll-mt-24">
         <summary className="cursor-pointer font-serif-d text-2xl text-[#112F2A] py-3">Clinical experience &amp; professional development</summary>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#43615B]">Dr Prachi completed her BDS examination in June 2018. Pravara Institute of Medical Sciences conferred her degree on 3 March 2020. She ran Absolute Dental Care in Trimbakeshwar, Nashik, from November 2021 to April 2026.</p>
         <ul className="mt-6 grid sm:grid-cols-2 gap-x-10">
           {[
             ["August 2018–August 2019", "Dental intern", "Full-time internship at Pravara Institute of Medical Sciences in Loni, Maharashtra."],

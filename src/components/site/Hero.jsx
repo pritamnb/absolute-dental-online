@@ -18,10 +18,10 @@ export const Hero = () => {
         <motion.div style={{ y: textY }} className="lg:col-span-7 relative z-10">
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.1 }} className="eyebrow mb-8">Dr. Prachi Laddha, BDS · India</motion.div>
           <h1 className="font-serif-d text-[#112F2A] tracking-[-0.035em] leading-[0.98] text-[10.5vw] sm:text-7xl lg:text-[5.6rem] xl:text-[6.4rem]" data-testid="hero-headline">
-            <MaskLines delay={0.25} lines={["Online dental", "consultation with", <em key="name" className="text-[#164039]">Dr Prachi Laddha</em>]} />
+            <MaskLines delay={0.25} lines={["A healthier", "smile starts", <em key="smile" className="text-[#164039]">with a conversation.</em>]} />
           </h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.9, ease }} className="mt-9 max-w-xl text-base sm:text-lg leading-relaxed text-[#38534E]" data-testid="hero-intro">
-            A healthier smile starts with a conversation. Talk through your dental concern in a 20-minute WhatsApp video call. Consultations are available daily, 10 am–8 pm IST.
+            Talk through your dental concern with Dr Prachi in a 20-minute WhatsApp video call. Consultations are available daily, 10 am–8 pm IST.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.05, ease }} className="mt-10 flex flex-wrap gap-3">
             <a href="#booking" data-testid="hero-cta-booking" className="group inline-flex items-center gap-3 rounded-full bg-[#164039] text-[#FAF9F5] pl-7 pr-2 py-2 font-semibold hover:bg-[#0E2924] transition-colors duration-300">

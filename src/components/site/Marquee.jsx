@@ -1,6 +1,6 @@
 import { ToothMark } from "./Logo";
 
-const items = ["Time, clarity & reassurance", "A conversation before a chair", "Preventive oral-health guidance", "Absolute Dental Care · Trimbakeshwar", "Indian Standard Time", "Every smile has a different story"];
+const items = ["Time, clarity & reassurance", "A conversation before a chair", "Preventive oral-health guidance", "Absolute Dental Care", "Indian Standard Time", "Every smile has a different story"];
 
 export const Marquee = () => (
   <section className="marquee-wrap relative bg-[#164039] text-[#FAF9F5] py-7 sm:py-9 overflow-hidden -rotate-[1.2deg] scale-[1.03] my-6" data-testid="editorial-marquee">
