@@ -15,7 +15,6 @@ const galleryPhotos = [
   ["gallery/orange-sari", "A seated patient in an orange sari"],
   ["gallery/blue-dress", "A child and her dentist giving a thumbs-up"],
   ["gallery/white-cap", "A patient in a white cap giving a thumbs-up"],
-  ["gallery/appreciation", "Presentation of a certificate of appreciation"],
   ["gallery/chairside", "A seated patient with his dentist in black scrubs"],
   ["gallery/grey-shirt", "A smiling child in the dental chair"],
   ["gallery/clinic-portrait", "A patient in glasses beside his dentist"],
@@ -70,6 +69,30 @@ export const About = () => {
           </Reveal>
         </div>
       </div>
+      <section id="recognition" aria-labelledby="recognition-heading" className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-20 scroll-mt-24">
+        <div className="grid md:grid-cols-2 overflow-hidden rounded-3xl bg-[#112F2A] text-[#FAF9F5]">
+          <div className="p-7 sm:p-12 lg:p-16 self-center">
+            <h3 id="recognition-heading" className="font-serif-d text-4xl sm:text-5xl leading-tight">Awards <em className="text-[#E6C38F]">&amp;</em> certificates</h3>
+            <dl className="mt-8 divide-y divide-[#E6C38F]/25 border-y border-[#E6C38F]/25">
+              {[
+                ["Certificate of Appreciation", "Dr Kshama Chandan"],
+                ["Academy recognition", "KDC Dental Academy"],
+                ["Clinical training certificate", "Dentalwiz Learning"],
+                ["Bachelor of Dental Surgery", "Pravara Institute of Medical Sciences"],
+              ].map(([title, issuer]) => (
+                <div key={title} className="py-4">
+                  <dt className="font-serif-d text-xl">{title}</dt>
+                  <dd className="mt-1 text-sm text-[#C9D6D1]">{issuer}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <figure className="relative self-center mx-5 mb-5 md:m-8 lg:m-10">
+            <img src="/img/gallery/appreciation.webp" alt="Dr Prachi Laddha holding her framed Certificate of Appreciation" loading="lazy" width="960" height="1280" className="w-full h-auto rounded-xl" />
+            <figcaption className="absolute bottom-4 left-4 rounded bg-[#112F2A]/90 px-3 py-2 text-sm text-white">Dr Prachi Laddha</figcaption>
+          </figure>
+        </div>
+      </section>
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-16">
         <h3 className="font-serif-d text-3xl sm:text-4xl text-[#112F2A] mb-6">Clinic photo gallery</h3>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
