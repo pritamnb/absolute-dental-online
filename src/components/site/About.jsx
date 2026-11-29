@@ -1,7 +1,26 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import clinicPortrait from "../../assets/dr-prachi-clinic.webp";
 import { Check, Instagram, Youtube } from "lucide-react";
 import { Reveal, MaskLines } from "./Reveal";
+
+const galleryPhotos = [
+  ["clinical-comparison-1", "First smile comparison, before on the left and after on the right"],
+  ["clinical-comparison-2", "Second smile comparison, before on the left and after on the right"],
+  ["clinic-visit", "A portrait with a patient in the clinic corridor"],
+  ["gallery/pink-sari", "A visit with a patient in a pink sari"],
+  ["gallery/pink-shirt", "A child sitting cross-legged in the dental chair"],
+  ["gallery/green-sari", "A portrait with a patient in a green sari"],
+  ["gallery/floral-dress", "A child and her dentist making a heart with their hands"],
+  ["gallery/blue-sari", "A patient in a blue sari beside her dentist"],
+  ["gallery/pink-cap", "A young visitor in a pink cap giving a thumbs-up"],
+  ["gallery/orange-sari", "A seated patient in an orange sari"],
+  ["gallery/blue-dress", "A child and her dentist giving a thumbs-up"],
+  ["gallery/white-cap", "A patient in a white cap giving a thumbs-up"],
+  ["gallery/chairside", "A seated patient with his dentist in black scrubs"],
+  ["gallery/grey-shirt", "A smiling child in the dental chair"],
+  ["gallery/clinic-portrait", "A patient in glasses beside his dentist"],
+  ["gallery/car-vest", "A young patient in a patterned vest in the dental chair"],
+  ["gallery/examination", "A chairside examination under the dental light"],
+];
 
 const bio = [
   "Bachelor of Dental Surgery (BDS), Rural Dental College, Pravara Institute of Medical Sciences, Loni (2020)",
@@ -11,18 +30,13 @@ const bio = [
 ];
 
 export const About = () => {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
   return (
-    <section id="about" ref={ref} className="py-24 sm:py-32" data-testid="about-section">
+    <section id="about" className="py-24 sm:py-32" data-testid="about-section">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-14 items-center">
         <Reveal className="lg:col-span-5 relative">
           <div className="arch relative overflow-hidden h-[460px] sm:h-[600px] bg-[#164039]" data-testid="about-portrait-frame">
-            <motion.img style={{ y }} src="/img/clinic.jpg" alt="A calm, modern dental treatment room" className="absolute inset-0 w-full h-[120%] -top-[10%] object-cover opacity-45" />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#164039]/30 to-[#0E2924]/90" />
-            <span className="absolute inset-0 grid place-items-center font-serif-d italic text-[14rem] sm:text-[18rem] leading-none text-[#FAF9F5]/85">P</span>
-            <span className="absolute bottom-6 left-6 right-6 rounded-2xl bg-[#FAF9F5]/95 px-4 py-3 text-xs text-[#43615B]">Dr. Prachi Laddha, BDS</span>
+            <img src={clinicPortrait} alt="Dr Prachi Laddha in her white coat at her clinic desk" loading="lazy" className="w-full h-full object-cover object-center" />
+            <span className="absolute bottom-6 left-6 right-6 rounded-2xl bg-[#FAF9F5]/95 px-4 py-3 text-xs text-[#43615B]">Dr Prachi Laddha, BDS</span>
           </div>
           <div className="hidden sm:block absolute -right-6 top-14 rounded-2xl bg-[#C98B3B] text-[#0E2924] px-5 py-4 rotate-3 shadow-xl">
             <div className="font-serif-d text-4xl leading-none">5+</div>
@@ -53,6 +67,47 @@ export const About = () => {
             <a href="https://www.instagram.com/absolutedentalcare2021/" target="_blank" rel="noopener noreferrer" className="link-u pb-1 inline-flex items-center gap-2" data-testid="about-instagram-link"><Instagram className="w-4 h-4" />Explore Prachi's clinical work</a>
             <a href="https://www.youtube.com/@dr.prachiladdha" target="_blank" rel="noopener noreferrer" className="link-u pb-1 inline-flex items-center gap-2" data-testid="about-youtube-link"><Youtube className="w-4 h-4" />Watch dental education videos</a>
           </Reveal>
+        </div>
+      </div>
+      <section id="recognition" aria-labelledby="recognition-heading" className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-20 scroll-mt-24">
+        <div className="grid md:grid-cols-2 overflow-hidden rounded-3xl bg-[#112F2A] text-[#FAF9F5]">
+          <div className="p-7 sm:p-12 lg:p-16 self-center">
+            <h3 id="recognition-heading" className="font-serif-d text-4xl sm:text-5xl leading-tight">Awards <em className="text-[#E6C38F]">&amp;</em> certificates</h3>
+            <dl className="mt-8 divide-y divide-[#E6C38F]/25 border-y border-[#E6C38F]/25">
+              {[
+                ["Certificate of Appreciation", "Dr Kshama Chandan"],
+                ["Academy recognition", "KDC Dental Academy"],
+                ["Clinical training certificate", "Dentalwiz Learning"],
+                ["Bachelor of Dental Surgery", "Pravara Institute of Medical Sciences"],
+              ].map(([title, issuer]) => (
+                <div key={title} className="py-4">
+                  <dt className="font-serif-d text-xl">{title}</dt>
+                  <dd className="mt-1 text-sm text-[#C9D6D1]">{issuer}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <figure className="relative self-center mx-5 mb-5 md:m-8 lg:m-10">
+            <img src="/img/gallery/appreciation.webp" alt="Dr Prachi Laddha holding her framed Certificate of Appreciation" loading="lazy" width="960" height="1280" className="w-full h-auto rounded-xl" />
+            <figcaption className="absolute bottom-4 left-4 rounded bg-[#112F2A]/90 px-3 py-2 text-sm text-white">Dr Prachi Laddha</figcaption>
+          </figure>
+        </div>
+      </section>
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-16">
+        <h3 className="font-serif-d text-3xl sm:text-4xl text-[#112F2A] mb-6">Clinic photo gallery</h3>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {galleryPhotos.map(([file, description]) => (
+            <figure key={file} className="relative overflow-hidden rounded-2xl bg-[#E8EFEA]">
+              <img src={`/img/${file}.webp`} alt={description} loading="lazy" className="w-full aspect-square object-contain" />
+              <figcaption className="absolute top-2 left-2 rounded bg-black/70 px-2 py-1 text-xs text-white">Dr Prachi Laddha</figcaption>
+            </figure>
+          ))}
+        </div>
+        <h3 className="font-serif-d text-3xl sm:text-4xl text-[#112F2A] mt-12 mb-6">Clinic videos</h3>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {[1, 2, 3].map((number) => (
+            <video key={number} controls playsInline preload="metadata" aria-label={`Clinic video ${number}`} className="w-full aspect-[3/4] object-contain rounded-2xl bg-black" src={`/videos/clinic/visit-${number}.mp4`} />
+          ))}
         </div>
       </div>
     </section>
