@@ -30,7 +30,7 @@ export const Booking = () => {
             <MaskLines inView lines={["Book your", <em key="e" className="text-[#164039]">consultation.</em>]} />
           </h2>
           <Reveal delay={0.1} className="mt-6 space-y-4 text-[#43615B] leading-relaxed">
-            <p>Choose your time after payment. The clinic replies within 30 minutes during consultation hours (daily, 10 am–8 pm IST).</p>
+            <p>The clinic replies within 30 minutes during consultation hours (daily, 10 am–8 pm IST).</p>
             <p>Need an earlier call? <a href={waLink("Hello, is an earlier dental consultation available?")} className="font-semibold underline underline-offset-4">Check availability on WhatsApp</a>.</p>
           </Reveal>
           <section aria-labelledby="photo-guide-title" id="photo-guide" className="mt-6 scroll-mt-24 rounded-2xl border border-[#CEDDD5] bg-[#F2F6F3] px-5 text-[#183933]">
@@ -63,13 +63,16 @@ export const Booking = () => {
             </div>
             <p className="text-sm text-[#5A746F] mt-2">₹199 · 20-minute WhatsApp video consultation</p>
 
-            {!payment ? <ConsultationCheckout onVerified={setPayment} /> : <>
+            {!payment ? <>
+              <p className="mt-4 text-sm text-[#43615B]">After payment, choose your preferred date and time here, then send your request on WhatsApp.</p>
+              <ConsultationCheckout onVerified={setPayment} />
+            </> : <>
             <p className="mt-4 text-sm">{payment.test_mode ? "Test payment verified. Appointment requests are available with live payments." : "Payment verified."}</p>
             <div className="grid sm:grid-cols-2 gap-3 mt-6">
               <label className="text-sm font-semibold">Preferred date
                 <input type="date" min={today} value={date} onChange={event => { setDate(event.target.value); setSlot(""); }} className="block w-full border rounded-xl p-3 mt-2" />
               </label>
-              <label className="text-sm font-semibold">Preferred start (IST)
+              <label className="text-sm font-semibold">Preferred time (IST)
                 <select disabled={!futureStarts.length} value={validTime ? slot : ""} onChange={event => setSlot(event.target.value)} className="block w-full border rounded-xl p-3 mt-2">
                   <option value="">{date && !futureStarts.length ? "Choose a later date" : "Choose a time"}</option>
                   {futureStarts.map(time => <option key={time}>{time}</option>)}

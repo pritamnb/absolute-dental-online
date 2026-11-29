@@ -94,8 +94,8 @@ export const About = () => {
           ))}
         </ul>
       </section>
-      <details id="recognition" className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-8 scroll-mt-24">
-        <summary className="cursor-pointer font-serif-d text-2xl text-[#112F2A] py-3">Awards &amp; certificates</summary>
+      <section id="recognition" aria-labelledby="recognition-heading" className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-8 scroll-mt-24">
+        <h3 id="recognition-heading" className="font-serif-d text-2xl text-[#112F2A] py-3">Awards &amp; certificates</h3>
         <div className="grid md:grid-cols-2 overflow-hidden rounded-3xl bg-[#112F2A] text-[#FAF9F5]">
           <div className="p-7 sm:p-12 lg:p-16 self-center">
             <dl className="mt-8 divide-y divide-[#E6C38F]/25 border-y border-[#E6C38F]/25">
@@ -117,7 +117,7 @@ export const About = () => {
             <figcaption className="absolute bottom-4 left-4 rounded bg-[#112F2A]/90 px-3 py-2 text-sm text-white">Dr Prachi Laddha</figcaption>
           </figure>
         </div>
-      </details>
+      </section>
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-16">
         <h3 className="font-serif-d text-3xl sm:text-4xl text-[#112F2A] mb-6">Clinic photo gallery</h3>
         <GalleryGrid photos={galleryPhotos.slice(0, 3)} />
