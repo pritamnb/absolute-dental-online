@@ -1,4 +1,4 @@
-import clinicPortrait from "../../assets/dr-prachi-clinic.webp";
+import profilePortrait from "../../assets/dr-prachi-portrait.webp";
 import { Check, Instagram, Youtube } from "lucide-react";
 import { Reveal, MaskLines } from "./Reveal";
 
@@ -35,7 +35,7 @@ export const About = () => {
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-14 items-center">
         <Reveal className="lg:col-span-5 relative">
           <div className="arch relative overflow-hidden h-[460px] sm:h-[600px] bg-[#164039]" data-testid="about-portrait-frame">
-            <img src={clinicPortrait} alt="Dr Prachi Laddha in her white coat at her clinic desk" loading="lazy" className="w-full h-full object-cover object-center" />
+            <img src={profilePortrait} alt="Dr Prachi Laddha in a black checked shirt" loading="lazy" className="w-full h-full object-cover object-center" />
             <span className="absolute bottom-6 left-6 right-6 rounded-2xl bg-[#FAF9F5]/95 px-4 py-3 text-xs text-[#43615B]">Dr Prachi Laddha, BDS</span>
           </div>
           <div className="hidden sm:block absolute -right-6 top-14 rounded-2xl bg-[#C98B3B] text-[#0E2924] px-5 py-4 rotate-3 shadow-xl">
