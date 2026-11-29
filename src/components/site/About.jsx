@@ -62,7 +62,7 @@ export const About = () => {
           </ul>
           <Reveal className="mt-8 border-l-2 border-[#C98B3B] pl-5 text-sm text-[#43615B] leading-relaxed" data-testid="about-registration-note">
             <p>Dr Prachi completed her BDS examination in June 2018 at Rural Dental College, Loni. Pravara Institute of Medical Sciences conferred her Bachelor of Dental Surgery degree on 3 March 2020.</p>
-            <p className="mt-3">Her Maharashtra State Dental Council certificate records Part A registration A-42176 and lists its validity through 31 December 2020.</p>
+            <p className="mt-3">Dr Prachi Deepak Laddha’s Maharashtra State Dental Council registration number is <strong>A-42176</strong>. You can look up her record by number in the <a href="https://dciindia.gov.in/DentistDetails.aspx" className="font-semibold text-[#164039] underline underline-offset-2">Indian Dentists Register</a>.</p>
             <p className="mt-3">Dr. Prachi is also on the UK Overseas Registration Examination (ORE) candidate pathway; this is not UK General Dental Council registration.</p>
           </Reveal>
           <Reveal className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm font-semibold text-[#164039]">
