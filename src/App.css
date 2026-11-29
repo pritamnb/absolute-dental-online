@@ -1,0 +1,63 @@
+:root {
+  --pine: #164039;
+  --pine-deep: #0e2924;
+  --gold: #c98b3b;
+  --gold-soft: #f4eadb;
+  --sage: #e8efea;
+  --paper: #faf9f5;
+  --ink: #112f2a;
+  --ink-2: #43615b;
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+::selection { background: var(--gold); color: #fff; }
+
+.font-serif-d { font-family: "Playfair Display", Georgia, serif; }
+.font-mono-d { font-family: "JetBrains Mono", monospace; }
+
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8d6b2d;
+}
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+.eyebrow.light { color: #e6c38f; }
+
+.marquee-track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+.marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.spin-slow { animation: spin 22s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.arch { border-radius: 999px 999px 28px 28px; }
+
+.link-u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.4s cubic-bezier(.22,1,.36,1); }
+.link-u:hover { background-size: 100% 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .spin-slow { animation: none; }
+}

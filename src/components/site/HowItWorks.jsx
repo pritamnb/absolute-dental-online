@@ -1,0 +1,41 @@
+import { motion } from "framer-motion";
+import { Reveal, MaskLines, ease } from "./Reveal";
+
+const steps = [
+  ["01", "Tell us what you need", "Choose a general topic and a preferred time in Indian Standard Time."],
+  ["02", "Confirm on WhatsApp", "Send your request in one tap. Dr. Prachi's team replies to confirm your slot and fee."],
+  ["03", "Receive clear next steps", "Talk it through online and leave with practical guidance — and a clear view of whether you need an in-person visit."],
+];
+
+export const HowItWorks = () => (
+  <section id="how" className="py-24 sm:py-32 bg-[#F2F6F3]" data-testid="how-section">
+    <div className="max-w-[1320px] mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-14">
+      <div className="lg:col-span-5 lg:sticky lg:top-32 self-start">
+        <Reveal><div className="eyebrow mb-6">A simple experience</div></Reveal>
+        <h2 className="font-serif-d text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.04] text-[#112F2A]">
+          <MaskLines inView lines={["From wondering", <em key="e" className="text-[#164039]">to understanding.</em>]} />
+        </h2>
+        <Reveal delay={0.1}><p className="mt-6 text-base sm:text-lg text-[#43615B] leading-relaxed max-w-md">Booking an online consultation is simple, personal and quick — no apps to install, no waiting rooms.</p></Reveal>
+        <Reveal delay={0.2} className="mt-10 relative overflow-hidden rounded-[28px] h-56 sm:h-64">
+          <img src="/img/tea.jpg" alt="A calm cup of herbal tea" className="absolute inset-0 w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-[#0E2924]/35" />
+          <p className="absolute bottom-5 left-6 right-6 font-serif-d italic text-2xl text-[#FAF9F5]">Unhurried. Clear. Reassuring.</p>
+        </Reveal>
+      </div>
+      <div className="lg:col-span-6 lg:col-start-7">
+        {steps.map(([n, t, d], i) => (
+          <motion.div key={n} initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.9, delay: i * 0.08, ease }} className="group border-t border-[#164039]/15 py-10 sm:py-14 grid grid-cols-[auto_1fr] gap-6 sm:gap-10" data-testid={`how-step-${n}`}>
+            <span className="font-serif-d italic text-6xl sm:text-8xl leading-none text-[#C98B3B]/70 transition-colors duration-500 group-hover:text-[#C98B3B]">{n}</span>
+            <div className="pt-2">
+              <h3 className="font-serif-d text-2xl sm:text-3xl text-[#112F2A] mb-3 transition-transform duration-500 group-hover:translate-x-2">{t}</h3>
+              <p className="text-[#43615B] text-sm sm:text-base leading-relaxed max-w-md">{d}</p>
+            </div>
+          </motion.div>
+        ))}
+        <Reveal className="rounded-[24px] bg-[#164039] text-[#E8EFEA] p-7 sm:p-8 text-sm leading-relaxed" data-testid="care-note">
+          <strong className="text-[#F0D3A4]">Important:</strong> Online information cannot replace an in-person examination. Severe swelling, trauma, uncontrolled bleeding, breathing difficulties or other urgent symptoms require immediate local medical or dental care.
+        </Reveal>
+      </div>
+    </div>
+  </section>
+);
