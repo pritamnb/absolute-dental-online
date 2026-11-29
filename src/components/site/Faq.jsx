@@ -2,7 +2,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "..
 import { Reveal, MaskLines } from "./Reveal";
 
 export const faqs = [
-  ["How do I book a consultation?", "Pay ₹199 in the booking section, choose a topic and preferred time, then send the request on WhatsApp. Dr. Prachi's team will reply to confirm your slot."],
+  ["How do I book a consultation?", "Pay ₹199 in the booking section, choose a topic and preferred time, then send the request on WhatsApp. During clinic hours (10 am–8 pm IST daily), the team replies within 30 minutes to arrange your appointment."],
   ["Can a dentist diagnose everything online?", "No. Many dental concerns require an in-person examination, X-rays or a procedure. A remote discussion may help clarify next steps, but it cannot replace necessary physical care."],
   ["Is this an emergency dental service?", "No. Seek immediate local care for serious symptoms such as rapidly worsening facial swelling, breathing or swallowing problems, severe injury or uncontrolled bleeding."],
   ["Will consultations be in Hindi or English?", "English is available. Ask on WhatsApp if you would prefer to speak in Hindi or Marathi."],

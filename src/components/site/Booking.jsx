@@ -3,7 +3,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal, MaskLines } from "./Reveal";
-import { waLink, WHATSAPP_DISPLAY } from "./contact";
+import { waLink } from "./contact";
 
 const topics = ["General dental question", "Everyday oral hygiene", "Gum-care education", "Understanding treatment options"];
 // Each 30-minute start interval includes a 20-minute call and 10 minutes for notes.
@@ -31,8 +31,9 @@ export const Booking = () => {
             <MaskLines inView lines={["Book your", <em key="e" className="text-[#164039]">consultation.</em>]} />
           </h2>
           <Reveal delay={0.1} className="mt-6 space-y-4 text-[#43615B] leading-relaxed">
-            <p>Pay ₹199, choose a preferred date and time, then send your request. Dr Prachi’s team confirms your appointment on WhatsApp.</p>
-            <p>Consultation hours are 10 AM–8 PM IST every day. Dr Prachi will video-call you on WhatsApp at your confirmed time. Prefer to message directly? WhatsApp <strong className="text-[#164039]">{WHATSAPP_DISPLAY}</strong>.</p>
+            <p>Pay ₹199, choose a preferred date and time, then send your request. During consultation hours, the clinic replies on WhatsApp within 30 minutes to arrange your appointment.</p>
+            <p>Consultation hours are 10 AM–8 PM IST every day. Dr Prachi will video-call you on WhatsApp at your confirmed time.</p>
+            <p>Need an earlier call? <a href={waLink("Hello, is an earlier dental consultation available?")} className="font-semibold text-[#164039] underline underline-offset-4">Ask Dr Prachi on WhatsApp</a>. Depending on your concern and her availability, she may be able to call sooner.</p>
           </Reveal>
           <Reveal delay={0.15} className="mt-8 rounded-2xl bg-[#F4EADB] border border-[#E6D3B5] px-5 py-4 text-sm text-[#6B4F28]"><strong>Dental emergency?</strong> Severe swelling, trauma, uncontrolled bleeding or difficulty breathing needs immediate local care — please don't wait for an online appointment.</Reveal>
         </div>

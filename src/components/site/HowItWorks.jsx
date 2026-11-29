@@ -3,7 +3,7 @@ import { Reveal, MaskLines, ease } from "./Reveal";
 
 const steps = [
   ["01", "Pay for your consultation", "Pay ₹199 to start booking your 20-minute WhatsApp video consultation."],
-  ["02", "Confirm on WhatsApp", "Choose a preferred date and time in IST, then send your request on WhatsApp. Dr. Prachi's team replies to confirm your slot."],
+  ["02", "Confirm on WhatsApp", "Choose a preferred date and time in IST, then send your request on WhatsApp. During clinic hours (10 am–8 pm IST daily), the team replies within 30 minutes to arrange your appointment."],
   ["03", "Receive clear next steps", "Talk it through online and leave with practical guidance — and a clear view of whether you need an in-person visit."],
 ];
 
