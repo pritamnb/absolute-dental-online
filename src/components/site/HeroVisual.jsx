@@ -19,7 +19,7 @@ export const HeroVisual = ({ progress }) => {
           transition={{ duration: 1.4, delay: 0.35, ease }}
           className="arch relative overflow-hidden h-[470px] sm:h-[600px] bg-[#164039] shadow-[0_40px_90px_-30px_rgba(14,41,36,0.55)]"
         >
-          <motion.img style={{ y: imgY }} initial={{ scale: 1.3 }} animate={{ scale: 1.12 }} transition={{ duration: 2.2, delay: 0.35, ease }} src="/img/dr-prachi-at-clinic.webp" alt="Dr Prachi Laddha at her clinic desk" className="absolute inset-0 w-full h-[115%] -top-[8%] object-cover" />
+          <motion.img style={{ y: imgY }} initial={{ scale: 1.3 }} animate={{ scale: 1.12 }} transition={{ duration: 2.2, delay: 0.35, ease }} src="/img/clinic.jpg" alt="A sunlit dental room with a chair and examination light" className="absolute inset-0 w-full h-[115%] -top-[8%] object-cover" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,transparent_30%,rgba(14,41,36,0.55)_100%)]" />
         </motion.div>
 

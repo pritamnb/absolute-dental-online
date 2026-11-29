@@ -39,14 +39,10 @@ export const About = () => {
   return (
     <section id="about" className="py-24 sm:py-32" data-testid="about-section">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-14 items-center">
-        <Reveal className="lg:col-span-5 relative">
+        <Reveal className="lg:col-span-5 relative lg:self-start">
           <div className="arch relative overflow-hidden h-[460px] sm:h-[600px] bg-[#164039]" data-testid="about-portrait-frame">
             <img src={profilePortrait} alt="Dr Prachi Laddha in a black checked shirt" loading="lazy" className="w-full h-full object-cover object-center" />
             <span className="absolute bottom-6 left-6 right-6 rounded-2xl bg-[#FAF9F5]/95 px-4 py-3 text-xs text-[#43615B]">Dr Prachi Laddha, BDS</span>
-          </div>
-          <div className="hidden sm:block absolute -right-6 top-14 rounded-2xl bg-[#C98B3B] text-[#0E2924] px-5 py-4 rotate-3 shadow-xl">
-            <div className="font-serif-d text-4xl leading-none">5+</div>
-            <div className="font-mono-d text-[10px] tracking-widest mt-1">YEARS OF CARE</div>
           </div>
         </Reveal>
 
@@ -54,9 +50,9 @@ export const About = () => {
           <h2 className="font-serif-d text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.04] text-[#112F2A] mb-8">
             <MaskLines inView lines={["Meet", <em key="e" className="text-[#164039]">Dr. Prachi Laddha.</em>]} />
           </h2>
-          <p className="max-w-lg text-lg leading-relaxed text-[#43615B]">Talk through tooth pain, gum concerns or a treatment plan with the founder of Absolute Dental Care.</p>
+          <p className="max-w-lg text-lg leading-relaxed text-[#43615B]">Dr Prachi founded Absolute Dental Care, where she treated patients with tooth pain, gum problems and damaged teeth. On your call, she’ll help you understand your options and when to see a dentist in person.</p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2" data-testid="about-bio-list">
-            {[[GraduationCap, "BDS", "Rural Dental College, Loni"], [Stethoscope, "5+ years", "Hands-on clinical experience"]].map(([Icon, title, detail]) => (
+            {[[Stethoscope, "5+ years", "Caring for dental patients"], [GraduationCap, "Bachelor of Dental Surgery", "Rural Dental College, Loni"]].map(([Icon, title, detail]) => (
               <li key={title} className="rounded-2xl border border-[#D7E4DC] p-5">
                 <Icon aria-hidden="true" className="mb-3 h-6 w-6 text-[#43615B]" />
                 <strong className="block text-lg">{title}</strong>
@@ -65,6 +61,27 @@ export const About = () => {
             ))}
           </ul>
           <a href="https://dciindia.gov.in/DentistDetails.aspx" className="mt-4 flex items-center gap-3 rounded-2xl bg-[#E8EFEA] p-4 text-sm font-semibold text-[#164039]" data-testid="about-registration-note"><BadgeCheck aria-hidden="true" /> Verify Maharashtra registration A-42176 <span aria-hidden="true">↗</span></a>
+          <details id="training" className="mt-5 scroll-mt-24 border-y border-[#D7E4DC]">
+            <summary className="cursor-pointer py-4 text-base font-semibold text-[#164039]">Explore clinical experience and training</summary>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#43615B]">Dr Prachi completed her BDS examination in June 2018. Pravara Institute of Medical Sciences conferred her degree on 3 March 2020. She ran Absolute Dental Care in Trimbakeshwar, Nashik, from November 2021 to April 2026.</p>
+            <ul className="mt-6 grid sm:grid-cols-2 gap-x-10">
+              {[
+                ["August 2018–August 2019", "Dental intern", "Full-time internship at Pravara Institute of Medical Sciences in Loni, Maharashtra."],
+                ["January–March 2020", "Associate dentist intern", "Internship at Dr Mane’s Dental Clinic in Pune district, with experience in aesthetic and restorative dentistry."],
+                ["March 2021", "Dentalwiz apprenticeship", "Studied clinical dentistry at Dentalwiz in Pune district. Her training with Dr Shail Jaggi included five days of classroom teaching and hands-on practice."],
+                ["April–May 2021", "Pledge a Smile", "Volunteered with Pledge a Smile in Maharashtra."],
+                ["May–October 2021", "Comprehensive Clinical Dentistry Training & Internship", "Six-month student internship at KDC Dental Academy in Rajarajeshwari Nagar, Bengaluru."],
+                ["9–11 September 2021", "Mastering Smile Transformations", "A three-day advanced hands-on course in aesthetic dentistry with Dr Kshama Chandan in Pune, India."],
+                ["26 March 2024", "Masterclass in Social Media Marketing for Dentistry", "Conducted by Dr Kshama Chandan."],
+              ].map(([date, title, detail]) => (
+                <li key={title} className="border-t border-[#D7E4DC] py-5">
+                  <p className="text-sm font-semibold text-[#43615B]">{date}</p>
+                  <h4 className="mt-2 font-serif-d text-2xl text-[#112F2A]">{title}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-[#43615B]">{detail}</p>
+                </li>
+              ))}
+            </ul>
+          </details>
           <Reveal className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm font-semibold text-[#164039]">
             <a href="https://in.linkedin.com/in/dr-prachi-laddha-2a4687233" target="_blank" rel="noopener noreferrer" className="link-u pb-1 inline-flex items-center gap-2"><Linkedin className="w-4 h-4" />LinkedIn</a>
             <a href="https://www.instagram.com/absolutedentalcare2021/" target="_blank" rel="noopener noreferrer" className="link-u pb-1 inline-flex items-center gap-2" data-testid="about-instagram-link"><Instagram className="w-4 h-4" />Instagram</a>
@@ -72,27 +89,6 @@ export const About = () => {
           </Reveal>
         </div>
       </div>
-      <details id="training" className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-8 scroll-mt-24">
-        <summary className="cursor-pointer font-serif-d text-2xl text-[#112F2A] py-3">Clinical experience &amp; professional development</summary>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#43615B]">Dr Prachi completed her BDS examination in June 2018. Pravara Institute of Medical Sciences conferred her degree on 3 March 2020. She ran Absolute Dental Care in Trimbakeshwar, Nashik, from November 2021 to April 2026.</p>
-        <ul className="mt-6 grid sm:grid-cols-2 gap-x-10">
-          {[
-            ["August 2018–August 2019", "Dental intern", "Full-time internship at Pravara Institute of Medical Sciences in Loni, Maharashtra."],
-            ["January–March 2020", "Associate dentist intern", "Internship at Dr Mane’s Dental Clinic in Pune district, with experience in aesthetic and restorative dentistry."],
-            ["March 2021", "Dentalwiz apprenticeship", "Studied clinical dentistry at Dentalwiz in Pune district. Her training with Dr Shail Jaggi included five days of classroom teaching and hands-on practice."],
-            ["April–May 2021", "Pledge a Smile", "Volunteered with Pledge a Smile in Maharashtra."],
-            ["May–October 2021", "Comprehensive Clinical Dentistry Training & Internship", "Six-month student internship at KDC Dental Academy in Rajarajeshwari Nagar, Bengaluru."],
-            ["9–11 September 2021", "Mastering Smile Transformations", "A three-day advanced hands-on course in aesthetic dentistry with Dr Kshama Chandan in Pune, India."],
-            ["26 March 2024", "Masterclass in Social Media Marketing for Dentistry", "Conducted by Dr Kshama Chandan."],
-          ].map(([date, title, detail]) => (
-            <li key={title} className="border-t border-[#D7E4DC] py-5">
-              <p className="text-sm font-semibold text-[#43615B]">{date}</p>
-              <h4 className="mt-2 font-serif-d text-2xl text-[#112F2A]">{title}</h4>
-              <p className="mt-2 text-sm leading-relaxed text-[#43615B]">{detail}</p>
-            </li>
-          ))}
-        </ul>
-      </details>
       <details id="recognition" className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-8 scroll-mt-24">
         <summary className="cursor-pointer font-serif-d text-2xl text-[#112F2A] py-3">Awards &amp; certificates</summary>
         <div className="grid md:grid-cols-2 overflow-hidden rounded-3xl bg-[#112F2A] text-[#FAF9F5]">
