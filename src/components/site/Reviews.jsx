@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play, Star } from "lucide-react";
 
 const googleListing = "https://share.google/rtrzV4gHhqDq3qoxO";
@@ -14,6 +14,9 @@ export const Reviews = () => {
   const [rotation, setRotation] = useState(null);
   const [reduced, setReduced] = useState(true);
   const [hovered, setHovered] = useState(false);
+  const progress = useRef(null);
+  const elapsedMs = useRef(0);
+  useEffect(() => { elapsedMs.current = 0; }, [index]);
   const playing = rotation ?? !reduced;
 
   useEffect(() => {
@@ -25,12 +28,33 @@ export const Reviews = () => {
   }, []);
 
   useEffect(() => {
+    const bar = progress.current;
+    bar.style.transform = `scaleX(${elapsedMs.current / 8000})`;
     if (!playing || hovered) return;
-    const timer = window.setInterval(() => {
-      if (!document.hidden) setIndex(i => (i + 1) % feedback.length);
-    }, 8000);
-    return () => window.clearInterval(timer);
-  }, [playing, hovered]);
+    let last = performance.now();
+    let frame;
+    const tick = now => {
+      elapsedMs.current += now - last;
+      last = now;
+      if (elapsedMs.current >= 8000) {
+        setIndex(i => (i + 1) % feedback.length);
+        return;
+      }
+      bar.style.transform = `scaleX(${elapsedMs.current / 8000})`;
+      frame = requestAnimationFrame(tick);
+    };
+    const visibility = () => {
+      cancelAnimationFrame(frame);
+      last = performance.now();
+      if (!document.hidden) frame = requestAnimationFrame(tick);
+    };
+    visibility();
+    document.addEventListener("visibilitychange", visibility);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("visibilitychange", visibility);
+    };
+  }, [playing, hovered, index]);
   const move = (step) => setIndex(i => (i + step + feedback.length) % feedback.length);
   const control = "grid h-11 w-11 place-items-center rounded-full border border-white/40 hover:bg-white/10 focus-visible:outline-2";
 
@@ -48,7 +72,7 @@ export const Reviews = () => {
         <div role="region" aria-roledescription="carousel" aria-label="Clinic feedback" className="mt-8"
           onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
           onFocusCapture={event => { if (event.target.matches(":focus-visible")) setRotation(false); }}>
-          <div aria-live={playing ? "off" : "polite"} className="grid gap-5 md:grid-cols-3">
+          <div key={index} aria-live={playing ? "off" : "polite"} className="review-slide grid gap-5 md:grid-cols-3">
             {[0, 1, 2].map(offset => {
               const item = feedback[(index + offset) % feedback.length];
               return (
@@ -61,7 +85,8 @@ export const Reviews = () => {
           </div>
           <div className="mt-6 flex items-center justify-between border-t border-white/15 pt-4">
             <span className="text-sm text-[#D6E3DD]">{index + 1} of {feedback.length}</span>
-            <div className="flex gap-2">
+            <div className="flex items-center gap-2">
+              <span aria-hidden="true" className="review-clock h-0.5 w-12 overflow-hidden rounded bg-white/25 sm:w-20"><span ref={progress} className="block h-full origin-left scale-x-0 bg-[#E6B36E]" /></span>
               <button type="button" aria-label={playing ? "Pause reviews" : "Play reviews"} className={control} onClick={() => setRotation(!playing)}>{playing ? <Pause size={18} /> : <Play size={18} />}</button>
               <button type="button" aria-label="Previous feedback" className={control} onClick={() => move(-1)}><ArrowLeft size={18} /></button>
               <button type="button" aria-label="Next feedback" className={control} onClick={() => move(1)}><ArrowRight size={18} /></button>

@@ -69,11 +69,32 @@ body {
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(#services a, #why-video a, #reviews button, #booking button) {
+  :is(#services a, #reviews button) {
     transition: translate 180ms ease, box-shadow 180ms ease;
   }
-  :is(#services a, #why-video a, #reviews button, #booking button:enabled):hover {
+  :is(#services a, #reviews button):hover {
     translate: 0 -3px;
     box-shadow: 0 6px 18px rgb(14 41 36 / 12%);
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .smile-stroke { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .benefit-visible .smile-stroke { animation: draw-stroke 700ms ease-out forwards; }
+  .payment-check { stroke-dasharray: 1; animation: draw-stroke 350ms ease-out both; }
+  #why-video li.benefit-visible { animation: gentle-rise 420ms ease-out both; }
+  .payment-fields { animation: gentle-rise 260ms ease-out both; }
+  .review-slide { animation: review-enter 320ms ease-out both; }
+}
+
+@media (min-width: 640px) and (prefers-reduced-motion: no-preference) {
+  #why-video li.benefit-visible { animation-delay: var(--benefit-delay); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-clock { visibility: hidden; }
+}
+
+@keyframes draw-stroke { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes gentle-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes review-enter { from { opacity: 0.6; transform: translateX(14px); } to { opacity: 1; transform: none; } }

@@ -1,5 +1,5 @@
 import { ConsultationCheckout } from "./ConsultationCheckout";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Camera } from "lucide-react";
 import { Reveal, MaskLines } from "./Reveal";
@@ -13,6 +13,8 @@ const starts = Array.from({ length: 20 }, (_, index) => {
 }).filter(time => !time.startsWith("13:"));
 
 export const Booking = () => {
+  const photoDialog = useRef(null);
+  const [photo, setPhoto] = useState(null);
   const [topic, setTopic] = useState(topics[0]);
   const [date, setDate] = useState("");
   const [slot, setSlot] = useState("");
@@ -39,14 +41,24 @@ export const Booking = () => {
               <p>Face a window and tap to focus. Choose the angle that shows your concern comfortably.</p>
               <div className="mt-4 grid grid-cols-3 gap-2">
                 {["Front teeth", "Side teeth", "Lower teeth"].map((view, i) => (
-                  <figure key={view}>
+                  <button key={view} type="button" aria-label={`Enlarge ${view.toLowerCase()} example`} aria-haspopup="dialog" onClick={() => {
+                    setPhoto({ view, i });
+                    photoDialog.current.showModal();
+                  }}>
                     <img src={`/img/photo-angle-${i}.webp`} width="400" height="400" loading="lazy" alt={`Example photo of ${view.toLowerCase()}`} className="aspect-square w-full rounded-xl object-cover" />
-                    <figcaption className="mt-2 font-semibold">{view}</figcaption>
-                  </figure>
+                    <span className="mt-2 block font-semibold underline underline-offset-2">{view}</span>
+                  </button>
                 ))}
               </div>
             </div>
           </section>
+          <dialog ref={photoDialog} aria-labelledby="enlarged-photo-title" className="m-auto w-[min(90vw,32rem)] rounded-2xl bg-[#FAF9F5] p-4 text-[#164039] backdrop:bg-black/65">
+            <div className="mb-3 flex items-center justify-between">
+              <h3 id="enlarged-photo-title" className="font-semibold">{photo?.view}</h3>
+              <form method="dialog"><button className="px-3 py-2 underline">Close</button></form>
+            </div>
+            {photo && <img src={`/img/photo-angle-${photo.i}.webp`} alt={`Example photo of ${photo.view.toLowerCase()}`} className="mx-auto max-h-[68vh] rounded-xl object-contain w-full" />}
+          </dialog>
           <div className="mt-5 text-sm leading-relaxed text-[#183933]">
             <h3 className="font-semibold">Already have a dental X-ray?</h3>
             <p>After booking, attach the image or PDF in the clinic’s WhatsApp chat before your consultation. This is optional.</p>
@@ -67,8 +79,8 @@ export const Booking = () => {
               <p className="mt-4 text-sm text-[#43615B]">After payment, choose your preferred date and time here, then send your request on WhatsApp.</p>
               <ConsultationCheckout onVerified={setPayment} />
             </> : <>
-            <p className="mt-4 text-sm">{payment.test_mode ? "Test payment verified. Appointment requests are available with live payments." : "Payment verified."}</p>
-            <div className="grid sm:grid-cols-2 gap-3 mt-6">
+            <p role="status" className="mt-4 flex items-center gap-2 text-sm font-semibold text-[#246846]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path className="payment-check" d="m4 12 5 5L20 6" pathLength="1" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>{payment.test_mode ? "Test payment verified. Appointment requests are available with live payments." : "Payment received"}</p>
+            <div className="payment-fields grid sm:grid-cols-2 gap-3 mt-6">
               <label className="text-sm font-semibold">Preferred date
                 <input type="date" min={today} value={date} onChange={event => { setDate(event.target.value); setSlot(""); }} className="block w-full border rounded-xl p-3 mt-2" />
               </label>
