@@ -1,5 +1,3 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
 import { Check, Instagram, Youtube } from "lucide-react";
 import { Reveal, MaskLines } from "./Reveal";
 
@@ -11,17 +9,12 @@ const bio = [
 ];
 
 export const About = () => {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
   return (
-    <section id="about" ref={ref} className="py-24 sm:py-32" data-testid="about-section">
+    <section id="about" className="py-24 sm:py-32" data-testid="about-section">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-14 items-center">
         <Reveal className="lg:col-span-5 relative">
           <div className="arch relative overflow-hidden h-[460px] sm:h-[600px] bg-[#164039]" data-testid="about-portrait-frame">
-            <motion.img style={{ y }} src="/img/clinic.jpg" alt="A calm, modern dental treatment room" className="absolute inset-0 w-full h-[120%] -top-[10%] object-cover opacity-45" />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#164039]/30 to-[#0E2924]/90" />
-            <span className="absolute inset-0 grid place-items-center font-serif-d italic text-[14rem] sm:text-[18rem] leading-none text-[#FAF9F5]/85">P</span>
+            <img src="/img/dr-prachi-laddha.webp" alt="Dr. Prachi Laddha" loading="lazy" className="w-full h-full object-cover object-center" />
             <span className="absolute bottom-6 left-6 right-6 rounded-2xl bg-[#FAF9F5]/95 px-4 py-3 text-xs text-[#43615B]">Dr. Prachi Laddha, BDS</span>
           </div>
           <div className="hidden sm:block absolute -right-6 top-14 rounded-2xl bg-[#C98B3B] text-[#0E2924] px-5 py-4 rotate-3 shadow-xl">
@@ -53,6 +46,13 @@ export const About = () => {
             <a href="https://www.instagram.com/absolutedentalcare2021/" target="_blank" rel="noopener noreferrer" className="link-u pb-1 inline-flex items-center gap-2" data-testid="about-instagram-link"><Instagram className="w-4 h-4" />Explore Prachi's clinical work</a>
             <a href="https://www.youtube.com/@dr.prachiladdha" target="_blank" rel="noopener noreferrer" className="link-u pb-1 inline-flex items-center gap-2" data-testid="about-youtube-link"><Youtube className="w-4 h-4" />Watch dental education videos</a>
           </Reveal>
+        </div>
+      </div>
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 mt-16">
+        <h3 className="font-serif-d text-3xl sm:text-4xl text-[#112F2A] mb-6">Before and after in-person treatment</h3>
+        <div className="grid sm:grid-cols-2 gap-5">
+          <img src="/img/clinical-comparison-1.webp" alt="First patient’s smile before treatment on the left and after treatment on the right" width="1200" height="1200" loading="lazy" className="w-full h-auto rounded-2xl" />
+          <img src="/img/clinical-comparison-2.webp" alt="Second patient’s smile before treatment on the left and after treatment on the right" width="1200" height="1200" loading="lazy" className="w-full h-auto rounded-2xl" />
         </div>
       </div>
     </section>
