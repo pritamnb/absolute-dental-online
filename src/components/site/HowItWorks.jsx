@@ -1,6 +1,3 @@
-import { motion } from "framer-motion";
-import { Reveal, MaskLines, ease } from "./Reveal";
-
 const steps = [
   ["01", "Pay for your consultation", "Pay ₹199 online."],
   ["02", "Confirm on WhatsApp", "Send your preferred time. The clinic confirms by message."],
@@ -8,26 +5,22 @@ const steps = [
 ];
 
 export const HowItWorks = () => (
-  <section id="how" className="py-24 sm:py-32 bg-[#F2F6F3]" data-testid="how-section">
-    <div className="max-w-[1320px] mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-14">
-      <div className="lg:col-span-5 lg:sticky lg:top-32 self-start">
-        <Reveal><div className="eyebrow mb-6">A simple experience</div></Reveal>
-        <h2 className="font-serif-d text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.04] text-[#112F2A]">
-          <MaskLines inView lines={["From wondering", <em key="e" className="text-[#164039]">to understanding.</em>]} />
-        </h2>
-
-      </div>
-      <div className="lg:col-span-6 lg:col-start-7">
-        {steps.map(([n, t, d], i) => (
-          <motion.div key={n} initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.9, delay: i * 0.08, ease }} className="group border-t border-[#164039]/15 py-10 sm:py-14 grid grid-cols-[auto_1fr] gap-6 sm:gap-10" data-testid={`how-step-${n}`}>
-            <span className="font-serif-d italic text-6xl sm:text-8xl leading-none text-[#C98B3B]/70 transition-colors duration-500 group-hover:text-[#C98B3B]">{n}</span>
-            <div className="pt-2">
-              <h3 className="font-serif-d text-2xl sm:text-3xl text-[#112F2A] mb-3 transition-transform duration-500 group-hover:translate-x-2">{t}</h3>
-              <p className="text-[#43615B] text-sm sm:text-base leading-relaxed max-w-md">{d}</p>
+  <section id="how" aria-labelledby="how-heading" className="bg-[#F2F6F3] py-8 sm:py-10" data-testid="how-section">
+    <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+      <h2 id="how-heading" className="font-serif-d text-3xl tracking-tight text-[#112F2A] sm:text-4xl">
+        From wondering <em>to understanding.</em>
+      </h2>
+      <ol className="mt-5 grid gap-3 sm:grid-cols-3 sm:gap-6">
+        {steps.map(([number, title, description]) => (
+          <li key={number} className="flex items-baseline gap-3 border-t border-[#164039]/20 pt-3" data-testid={`how-step-${number}`}>
+            <span aria-hidden="true" className="font-serif-d text-xl italic text-[#865C28]">{number}</span>
+            <div>
+              <h3 className="font-semibold text-[#112F2A]">{title}</h3>
+              <p className="mt-1 text-sm leading-snug text-[#43615B]">{description}</p>
             </div>
-          </motion.div>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 );
