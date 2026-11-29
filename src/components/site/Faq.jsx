@@ -2,14 +2,14 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "..
 import { Reveal, MaskLines } from "./Reveal";
 
 export const faqs = [
-  ["How do I book a consultation?", "Choose a topic and preferred time in the booking section and send the request on WhatsApp, or message +91 95273 75124 directly. Dr. Prachi's team will reply to confirm your slot."],
+  ["How do I book a consultation?", "Pay ₹199 in the booking section, choose a topic and preferred time, then send the request on WhatsApp. Dr. Prachi's team will reply to confirm your slot."],
   ["Can a dentist diagnose everything online?", "No. Many dental concerns require an in-person examination, X-rays or a procedure. A remote discussion may help clarify next steps, but it cannot replace necessary physical care."],
   ["Is this an emergency dental service?", "No. Seek immediate local care for serious symptoms such as rapidly worsening facial swelling, breathing or swallowing problems, severe injury or uncontrolled bleeding."],
   ["Will consultations be in Hindi or English?", "English is available. Ask on WhatsApp if you would prefer to speak in Hindi or Marathi."],
   ["Is Dr. Prachi registered in the UK?", "Dr. Prachi holds a Bachelor of Dental Surgery (BDS) from Pravara Institute of Medical Sciences, Loni, and practises for patients in India. She is also on the UK Overseas Registration Examination (ORE) candidate pathway — this is not registration as a UK dentist."],
   ["Where is the dentist based?", "Dr. Prachi provides online consultations from India. Appointment times are in Indian Standard Time (IST)."],
   ["Are the Google reviews for this online service?", "No. The reviews are for her in-person practice, Absolute Dental Care in Trimbakeshwar, Nashik."],
-  ["How much will an appointment cost?", "The consultation fee is shared with you on WhatsApp before your appointment is confirmed, so there are no surprises."],
+  ["How much will an appointment cost?", "An online consultation costs ₹199."],
   ["Can I upload pictures of my teeth?", "If photos would help, Dr. Prachi will let you know during your consultation how to share them. Please don't post dental photos or health details in public comments."],
 ];
 

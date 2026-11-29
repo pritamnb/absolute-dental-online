@@ -26,7 +26,10 @@ jobs:
           cache: npm
 
       - run: npm ci
+      - run: composer install --no-dev --prefer-dist --no-interaction
       - run: npm run build
+      - run: cp -R vendor dist/api/vendor
+      - run: echo 'Require all denied' > dist/api/vendor/.htaccess
 
       - name: Publish dist/ to production branch
         uses: peaceiris/actions-gh-pages@v4

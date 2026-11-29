@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 import { Reveal, MaskLines, ease } from "./Reveal";
 
 const steps = [
-  ["01", "Tell us what you need", "Choose a general topic and a preferred time in Indian Standard Time."],
-  ["02", "Confirm on WhatsApp", "Send your request in one tap. Dr. Prachi's team replies to confirm your slot and fee."],
+  ["01", "Pay for your consultation", "Pay ₹199, then choose a general topic and a preferred time in Indian Standard Time."],
+  ["02", "Confirm on WhatsApp", "Send your request in one tap. Dr. Prachi's team replies to confirm your slot."],
   ["03", "Receive clear next steps", "Talk it through online and leave with practical guidance — and a clear view of whether you need an in-person visit."],
 ];
 
