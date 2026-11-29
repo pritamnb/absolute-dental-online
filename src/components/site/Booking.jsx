@@ -7,7 +7,7 @@ import { waLink, WHATSAPP_DISPLAY } from "./contact";
 
 const topics = ["General dental question", "Everyday oral hygiene", "Gum-care education", "Understanding treatment options"];
 // Each 30-minute start interval includes a 20-minute call and 10 minutes for notes.
-const starts = Array.from({ length: 16 }, (_, index) => {
+const starts = Array.from({ length: 20 }, (_, index) => {
   const hour = 10 + Math.floor(index / 2);
   return String(hour).padStart(2, "0") + (index % 2 ? ":30" : ":00");
 }).filter(time => !time.startsWith("13:"));
@@ -32,7 +32,7 @@ export const Booking = () => {
           </h2>
           <Reveal delay={0.1} className="mt-6 space-y-4 text-[#43615B] leading-relaxed">
             <p>Choose a preferred date and time, then pay ₹199 and send your request. Dr Prachi’s team confirms your appointment on WhatsApp.</p>
-            <p>Consultation hours are 10 AM–6 PM IST every day. Dr Prachi will video-call you on WhatsApp at your confirmed time. Prefer to message directly? WhatsApp <strong className="text-[#164039]">{WHATSAPP_DISPLAY}</strong>.</p>
+            <p>Consultation hours are 10 AM–8 PM IST every day. Dr Prachi will video-call you on WhatsApp at your confirmed time. Prefer to message directly? WhatsApp <strong className="text-[#164039]">{WHATSAPP_DISPLAY}</strong>.</p>
           </Reveal>
           <Reveal delay={0.15} className="mt-8 rounded-2xl bg-[#F4EADB] border border-[#E6D3B5] px-5 py-4 text-sm text-[#6B4F28]"><strong>Dental emergency?</strong> Severe swelling, trauma, uncontrolled bleeding or difficulty breathing needs immediate local care — please don't wait for an online appointment.</Reveal>
         </div>

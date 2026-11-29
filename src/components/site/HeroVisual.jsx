@@ -35,7 +35,7 @@ export const HeroVisual = ({ progress }) => {
           <div className="flex flex-wrap gap-2 mb-3">
             <span className="text-xs rounded-lg px-3 py-2 bg-[#164039] text-white">Dental guidance</span>
             <span className="text-xs rounded-lg px-3 py-2 border border-[#D7E4DC] text-[#43615B]">Preventive care</span>
-            <span className="text-xs rounded-lg px-3 py-2 border border-[#D7E4DC] text-[#43615B]">Daily · 10 AM–6 PM IST</span>
+            <span className="text-xs rounded-lg px-3 py-2 border border-[#D7E4DC] text-[#43615B]">Daily · 10 AM–8 PM IST</span>
           </div>
           <p className="text-xs text-[#5A746F]">20-minute consultations by WhatsApp video call.</p>
         </motion.div>
