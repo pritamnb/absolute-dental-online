@@ -15,11 +15,14 @@ export const HowItWorks = () => (
         <h2 className="font-serif-d text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.04] text-[#112F2A]">
           <MaskLines inView lines={["From wondering", <em key="e" className="text-[#164039]">to understanding.</em>]} />
         </h2>
-        <Reveal delay={0.1}><p className="mt-6 text-base sm:text-lg text-[#43615B] leading-relaxed max-w-md">Booking an online consultation is simple, personal and quick — no apps to install, no waiting rooms.</p></Reveal>
-        <Reveal delay={0.2} className="mt-10 relative overflow-hidden rounded-[28px] h-56 sm:h-64">
-          <img src="/img/tea.jpg" alt="A calm cup of herbal tea" className="absolute inset-0 w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-[#0E2924]/35" />
-          <p className="absolute bottom-5 left-6 right-6 font-serif-d italic text-2xl text-[#FAF9F5]">Unhurried. Clear. Reassuring.</p>
+        <Reveal delay={0.1} className="mt-8 rounded-[28px] bg-[#164039] px-7 py-8 text-[#FAF9F5]">
+          <h3 className="font-serif-d text-3xl">Why choose a video call?</h3>
+          <ul className="mt-5 space-y-4 text-[#E8EFEA]">
+            <li><strong>Speak from home.</strong> Show Dr Prachi what’s bothering you over WhatsApp and ask questions as you go.</li>
+            <li><strong>Fit it around your day.</strong> Choose a preferred time between 10 am and 8 pm IST, including weekends.</li>
+            <li><strong>Know the fee upfront.</strong> ₹199 covers a 20-minute conversation with Dr Prachi about your next steps.</li>
+          </ul>
+          <a href="#booking" className="mt-6 inline-block font-semibold text-[#F0D3A4] underline underline-offset-4">Book a video consultation</a>
         </Reveal>
       </div>
       <div className="lg:col-span-6 lg:col-start-7">

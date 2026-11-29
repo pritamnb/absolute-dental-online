@@ -35,6 +35,19 @@ export const Booking = () => {
             <p>Consultation hours are 10 AM–8 PM IST every day. Dr Prachi will video-call you on WhatsApp at your confirmed time.</p>
             <p>Need an earlier call? <a href={waLink("Hello, is an earlier dental consultation available?")} className="font-semibold text-[#164039] underline underline-offset-4">Ask Dr Prachi on WhatsApp</a>. Depending on your concern and her availability, she may be able to call sooner.</p>
           </Reveal>
+          <details id="photo-guide" className="mt-6 scroll-mt-24 rounded-2xl border border-[#CEDDD5] bg-[#F2F6F3] px-5 text-[#183933]">
+            <summary className="cursor-pointer py-5 font-semibold">Prepare for your call · Photo &amp; X-ray guide</summary>
+            <div className="border-t border-[#CEDDD5] py-5 text-sm leading-relaxed">
+              <p>You can book with just your phone. If there’s something you’d like to show Dr Prachi, choose the view that shows it best.</p>
+              <dl className="mt-4 space-y-3">
+                <div><dt className="font-semibold">Front teeth or smile</dt><dd>Face a window, hold the phone at mouth level and smile naturally. For a bite question, take another photo with your teeth gently together.</dd></div>
+                <div><dt className="font-semibold">Left or right side</dt><dd>Turn slightly and gently draw your cheek aside if comfortable. Tap the tooth or gum on your screen to focus.</dd></div>
+                <div><dt className="font-semibold">Upper or lower teeth</dt><dd>Open only as far as feels comfortable. Angle the camera up for upper teeth or down for lower teeth. Skip any view that hurts.</dd></div>
+                <div><dt className="font-semibold">Already have a dental X-ray?</dt><dd>Keep the original image or PDF handy, with its date and any report. There’s no need to get a new X-ray for this call.</dd></div>
+              </dl>
+              <p className="mt-4">Check that the area is sharp and well lit. Keep photos on your phone until Dr Prachi tells you how to share them during your consultation.</p>
+            </div>
+          </details>
           <Reveal delay={0.15} className="mt-8 rounded-2xl bg-[#F4EADB] border border-[#E6D3B5] px-5 py-4 text-sm text-[#6B4F28]"><strong>Dental emergency?</strong> Severe swelling, trauma, uncontrolled bleeding or difficulty breathing needs immediate local care — please don't wait for an online appointment.</Reveal>
         </div>
 
