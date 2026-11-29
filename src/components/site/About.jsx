@@ -1,5 +1,5 @@
 import profilePortrait from "../../assets/dr-prachi-portrait.webp";
-import { Check, Instagram, Youtube } from "lucide-react";
+import { Check, Instagram, Linkedin, Youtube } from "lucide-react";
 import { Reveal, MaskLines } from "./Reveal";
 
 const galleryPhotos = [
@@ -61,9 +61,12 @@ export const About = () => {
             ))}
           </ul>
           <Reveal className="mt-8 border-l-2 border-[#C98B3B] pl-5 text-sm text-[#43615B] leading-relaxed" data-testid="about-registration-note">
-            <strong className="text-[#164039]">Qualification:</strong> Bachelor of Dental Surgery, Pravara Institute of Medical Sciences (Deemed to be University), Loni, Maharashtra. Dr. Prachi is also on the UK Overseas Registration Examination (ORE) candidate pathway; this is not UK General Dental Council registration.
+            <p>Dr Prachi completed her BDS examination in June 2018 at Rural Dental College, Loni. Pravara Institute of Medical Sciences conferred her Bachelor of Dental Surgery degree on 3 March 2020.</p>
+            <p className="mt-3">Her Maharashtra State Dental Council certificate records Part A registration A-42176 and lists its validity through 31 December 2020.</p>
+            <p className="mt-3">Dr. Prachi is also on the UK Overseas Registration Examination (ORE) candidate pathway; this is not UK General Dental Council registration.</p>
           </Reveal>
           <Reveal className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm font-semibold text-[#164039]">
+            <a href="https://in.linkedin.com/in/dr-prachi-laddha-2a4687233" target="_blank" rel="noopener noreferrer" className="link-u pb-1 inline-flex items-center gap-2"><Linkedin className="w-4 h-4" />Dr Prachi on LinkedIn</a>
             <a href="https://www.instagram.com/absolutedentalcare2021/" target="_blank" rel="noopener noreferrer" className="link-u pb-1 inline-flex items-center gap-2" data-testid="about-instagram-link"><Instagram className="w-4 h-4" />Explore Prachi's clinical work</a>
             <a href="https://www.youtube.com/@dr.prachiladdha" target="_blank" rel="noopener noreferrer" className="link-u pb-1 inline-flex items-center gap-2" data-testid="about-youtube-link"><Youtube className="w-4 h-4" />Watch dental education videos</a>
           </Reveal>
