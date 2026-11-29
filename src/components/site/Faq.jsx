@@ -1,7 +1,7 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../ui/accordion";
 import { Reveal, MaskLines } from "./Reveal";
 
-const faqs = [
+export const faqs = [
   ["How do I book a consultation?", "Choose a topic and preferred time in the booking section and send the request on WhatsApp, or message +91 95273 75124 directly. Dr. Prachi's team will reply to confirm your slot."],
   ["Can a dentist diagnose everything online?", "No. Many dental concerns require an in-person examination, X-rays or a procedure. A remote discussion may help clarify next steps, but it cannot replace necessary physical care."],
   ["Is this an emergency dental service?", "No. Seek immediate local care for serious symptoms such as rapidly worsening facial swelling, breathing or swallowing problems, severe injury or uncontrolled bleeding."],
