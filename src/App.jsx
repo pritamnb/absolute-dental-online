@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { MotionConfig, useReducedMotion } from "framer-motion";
+import { VideoBenefits } from "@/components/site/VideoBenefits";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import "@/App.css";
@@ -17,15 +19,18 @@ import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { WHATSAPP_DISPLAY } from "@/components/site/contact";
 
 function App() {
+  const reduceMotion = useReducedMotion();
   useEffect(() => {
+    if (reduceMotion) return;
     const lenis = new Lenis({ duration: 1.25, anchors: { offset: -80 } });
     let raf;
     const loop = (t) => { lenis.raf(t); raf = requestAnimationFrame(loop); };
     raf = requestAnimationFrame(loop);
     return () => { cancelAnimationFrame(raf); lenis.destroy(); };
-  }, []);
+  }, [reduceMotion]);
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="grain overflow-x-clip" data-testid="landing-root">
       <div className="bg-[#164039] text-[#E8EFEA] text-center text-xs tracking-wide py-2.5 px-4" data-testid="preview-banner">
         <strong className="text-[#F0D3A4] font-semibold">Now booking</strong> · Online dental consultations with Dr. Prachi Laddha, BDS · WhatsApp {WHATSAPP_DISPLAY}
@@ -33,10 +38,11 @@ function App() {
       <Nav />
       <main id="top">
         <Hero />
-        <Marquee />
+        <VideoBenefits />
         <Services />
         <HowItWorks />
         <Booking />
+        <Marquee />
         <About />
         <Reviews />
         <Faq />
@@ -46,6 +52,7 @@ function App() {
       <Footer />
       <WhatsAppButton />
     </div>
+    </MotionConfig>
   );
 }
 

@@ -15,15 +15,7 @@ export const HowItWorks = () => (
         <h2 className="font-serif-d text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.04] text-[#112F2A]">
           <MaskLines inView lines={["From wondering", <em key="e" className="text-[#164039]">to understanding.</em>]} />
         </h2>
-        <Reveal delay={0.1} className="mt-8 rounded-[28px] bg-[#164039] px-7 py-8 text-[#FAF9F5]">
-          <h3 className="font-serif-d text-3xl">Why choose a video call?</h3>
-          <ul className="mt-5 space-y-4 text-[#E8EFEA]">
-            <li>Talk to Dr Prachi from home.</li>
-            <li>Evening and weekend appointments.</li>
-            <li>₹199 for a 20-minute call.</li>
-          </ul>
-          <a href="#booking" className="mt-6 inline-block font-semibold text-[#F0D3A4] underline underline-offset-4">Book a video consultation</a>
-        </Reveal>
+
       </div>
       <div className="lg:col-span-6 lg:col-start-7">
         {steps.map(([n, t, d], i) => (

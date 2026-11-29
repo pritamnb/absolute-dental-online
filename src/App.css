@@ -61,3 +61,19 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track, .spin-slow { animation: none; }
 }
+
+@media (hover: hover) and (pointer: fine) {
+  body { cursor: url("/tooth-cursor.svg") 3 4, auto; }
+  :is(a[href], button:enabled, summary) { cursor: url("/tooth-cursor.svg") 3 4, pointer; }
+  :is(textarea, input[type="text"], input[type="email"], input[type="tel"]) { cursor: text; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(#services a, #why-video a, #reviews button, #booking button) {
+    transition: translate 180ms ease, box-shadow 180ms ease;
+  }
+  :is(#services a, #why-video a, #reviews button, #booking button:enabled):hover {
+    translate: 0 -3px;
+    box-shadow: 0 6px 18px rgb(14 41 36 / 12%);
+  }
+}

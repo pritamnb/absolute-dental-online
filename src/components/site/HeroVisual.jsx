@@ -11,7 +11,7 @@ export const HeroVisual = ({ progress }) => {
   const cardY = useTransform(progress, [0, 1], [0, -70]);
 
   return (
-    <div className="relative mx-auto w-full max-w-[520px] [perspective:1200px]" onMouseMove={onMove} onMouseLeave={onLeave} data-testid="hero-visual">
+    <a href="#booking" aria-label="Book a consultation with Dr Prachi for ₹199" className="block rounded-3xl focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#C98B3B] relative mx-auto w-full max-w-[520px] [perspective:1200px]" onMouseMove={onMove} onMouseLeave={onLeave} data-testid="hero-visual">
       <motion.div style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }} className="relative">
         <motion.div
           initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
@@ -25,7 +25,7 @@ export const HeroVisual = ({ progress }) => {
 
         <motion.div style={{ y: cardY, translateZ: 90 }} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.45, ease }} className="absolute left-4 right-4 sm:-left-12 sm:right-14 -bottom-8 rounded-3xl bg-[#FAF9F5]/95 backdrop-blur-xl p-5 shadow-[0_30px_60px_-20px_rgba(14,41,36,0.4)] border border-white" data-testid="hero-appointment-card">
           <div className="flex items-center justify-between mb-3">
-            <span className="font-serif-d text-lg text-[#112F2A]">Your smile, your schedule</span>
+            <span className="font-serif-d text-lg text-[#112F2A]">Book a consultation ↗</span>
             <span className="font-mono-d text-[10px] tracking-widest bg-[#F4EADB] text-[#835B32] rounded-full px-2.5 py-1">IST</span>
           </div>
           <div className="flex flex-wrap gap-2 mb-3">
@@ -45,6 +45,6 @@ export const HeroVisual = ({ progress }) => {
           <span className="absolute inset-0 grid place-items-center text-[#0E2924]"><ToothMark className="w-9 h-9" dot="#FAF9F5" /></span>
         </motion.div>
       </motion.div>
-    </div>
+    </a>
   );
 };
