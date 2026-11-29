@@ -71,7 +71,6 @@ export const Booking = () => {
             </a>}
             {!payment.test_mode && <p className="mt-5 text-xs text-[#6E8782]" data-testid="booking-note">Select a future date and time to send your request on WhatsApp. Please keep detailed health information for the consultation itself.</p>}
             </>}
-            <a href={waLink("Hello, I have a question about rescheduling or refunds.")} className="mt-5 inline-block text-sm text-[#164039] underline underline-offset-4">Ask about rescheduling or refunds</a>
           </div>
         </Reveal>
       </div>
