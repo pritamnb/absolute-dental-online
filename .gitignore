@@ -7,3 +7,4 @@ dist-ssr
 .env
 .env.*
 vendor/
+razorpay-private.ini

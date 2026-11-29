@@ -27,6 +27,15 @@ set_exception_handler(function (Throwable $e) {
 });
 $keyId = getenv('RAZORPAY_KEY_ID');
 $secret = getenv('RAZORPAY_KEY_SECRET');
+if (!$keyId || !$secret) {
+    // On shared hosting, the domain directory is one level above public_html.
+    $privateFile = dirname(__DIR__, 2) . '/razorpay-private.ini';
+    if (@is_readable($privateFile)) {
+        $credentials = @parse_ini_file($privateFile, false, INI_SCANNER_RAW);
+        $keyId = $credentials['RAZORPAY_KEY_ID'] ?? '';
+        $secret = $credentials['RAZORPAY_KEY_SECRET'] ?? '';
+    }
+}
 if (!$keyId || !$secret) respond(503, ['error' => 'Online payment is temporarily unavailable.']);
 session_name('consultation_checkout');
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off', 'path' => '/api/']);
