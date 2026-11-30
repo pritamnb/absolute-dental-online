@@ -32,11 +32,12 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
     <div className="grain overflow-x-clip" data-testid="landing-root">
+      <a href="#top" className="skip-navigation">Skip to main content</a>
       <div className="bg-[#164039] text-[#E8EFEA] text-center text-xs tracking-wide py-2.5 px-4" data-testid="preview-banner">
         <strong className="text-[#F0D3A4] font-semibold">Now booking</strong> · Online dental consultations with Dr. Prachi Laddha, BDS · WhatsApp {WHATSAPP_DISPLAY}
       </div>
       <Nav />
-      <main id="top">
+      <main id="top" tabIndex={-1}>
         <Hero />
         <VideoBenefits />
         <Services />

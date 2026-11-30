@@ -98,3 +98,20 @@ body {
 @keyframes draw-stroke { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes gentle-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes review-enter { from { opacity: 0.6; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+
+.skip-navigation {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  transform: translateY(-160%);
+  padding: 0.75rem 1rem;
+  background: white;
+  color: #164039;
+  border-radius: 0.5rem;
+}
+.skip-navigation:focus { transform: none; }
+:where(a, button, input, select, summary):focus-visible {
+  outline: 3px solid #25659b;
+  outline-offset: 3px;
+}
