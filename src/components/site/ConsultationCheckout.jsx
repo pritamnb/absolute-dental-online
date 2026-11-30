@@ -102,9 +102,16 @@ export function ConsultationCheckout({ onVerified }) {
         <input required value={code} disabled={busy} onChange={event => setCode(event.target.value)} autoCapitalize="characters" className="mt-2 block w-full rounded-xl border p-3" />
       </label>
       <button disabled={busy || !code.trim()} className={buttonStyle}>{busy ? "Checking code…" : "Redeem for a free consultation"}</button>
-    </form> : <button type="button" disabled={busy} className={buttonStyle} onClick={() => pending ? verify(pending) : start()}>
-      {busy ? "Processing…" : pending ? "Check payment and continue" : "Pay ₹199 for consultation"}
-    </button>}
+    </form> : <form id="consultation-payment" onSubmit={event => {
+      event.preventDefault();
+      if (busy) return;
+      if (pending) verify(pending);
+      else start();
+    }}>
+      <button type="submit" disabled={busy} className={buttonStyle}>
+        {busy ? "Processing…" : pending ? "Check payment and continue" : "Pay ₹199 for consultation"}
+      </button>
+    </form>}
     <p role="status" className="mt-3 text-sm text-[#43615B]">{notice}</p>
   </>;
 }

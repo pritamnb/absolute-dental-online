@@ -10,7 +10,7 @@ export const Booking = () => {
   const [payment, setPayment] = useState(null);
 
   return (
-    <section id="booking" className="py-24 sm:py-32" data-testid="booking-section">
+    <section className="py-24 sm:py-32" data-testid="booking-section">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-14 items-start">
         <div className="lg:col-span-5">
           <h2 className="font-serif-d text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.04] text-[#112F2A]">
@@ -54,9 +54,9 @@ export const Booking = () => {
         </div>
 
         <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
-          <div className="rounded-[32px] bg-white border border-[#E2EAE5] p-6 sm:p-10 shadow-[0_40px_80px_-40px_rgba(14,41,36,0.35)]" data-testid="booking-panel">
+          <div id="booking" className="scroll-mt-24 rounded-[32px] bg-white border border-[#E2EAE5] p-6 sm:p-10 shadow-[0_40px_80px_-40px_rgba(14,41,36,0.35)]" data-testid="booking-panel">
             <div className="flex items-center justify-between">
-              <h3 className="font-serif-d text-2xl sm:text-3xl text-[#112F2A]">Book an appointment</h3>
+              <h3 className="font-serif-d text-2xl sm:text-3xl text-[#112F2A]">{payment ? "Choose your appointment" : "Pay for your consultation"}</h3>
               <span className="font-mono-d text-[10px] tracking-widest bg-[#E8EFEA] text-[#164039] rounded-full px-2.5 py-1">ONLINE</span>
             </div>
             <p className="text-sm text-[#5A746F] mt-2">₹199 · 20-minute WhatsApp video consultation</p>
