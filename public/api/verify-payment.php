@@ -18,4 +18,9 @@ if ($payment->order_id !== $orderId || $payment->amount !== CONSULTATION_PAISE |
 if ($payment->status !== 'captured') {
     respond(409, ['error' => 'Payment capture is pending. Check again before paying again.']);
 }
-respond(200, ['verified' => true, 'payment_id' => $paymentId, 'test_mode' => strpos($keyId, 'rzp_test_') === 0]);
+$testMode = strpos($keyId, 'rzp_test_') === 0;
+$result = ['verified' => true, 'payment_id' => $paymentId, 'test_mode' => $testMode];
+if (!$testMode) {
+    $result['booking_url'] = 'https://cal.com/prachi-laddha-9zkauy/whatsapp-video-consultation-with-dr.-prachi-laddha';
+}
+respond(200, $result);

@@ -2,7 +2,7 @@ import { ArrowUpRight, CalendarCheck, CreditCard, Video } from "lucide-react";
 
 const steps = [
   [CreditCard, "Pay ₹199", "One fee for a 20-minute consultation."],
-  [CalendarCheck, "Choose your time", "Send your preference on WhatsApp. The clinic confirms your slot."],
+  [CalendarCheck, "Choose your time", "Pick an available time on Cal.com and receive confirmation by email."],
   [Video, "Talk to Dr Prachi", "Discuss your concern and what to do next."],
 ];
 
