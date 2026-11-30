@@ -29,15 +29,9 @@ function App() {
     return () => { cancelAnimationFrame(raf); lenis.destroy(); };
   }, [reduceMotion]);
 
-  function openConsultationPayment(event) {
-    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    if (!event.target.closest?.('a[href="#booking"]')) return;
-    document.getElementById("consultation-payment")?.requestSubmit();
-  }
-
   return (
     <MotionConfig reducedMotion="user">
-    <div className="grain overflow-x-clip" data-testid="landing-root" onClick={openConsultationPayment}>
+    <div className="grain overflow-x-clip" data-testid="landing-root">
       <div className="bg-[#164039] text-[#E8EFEA] text-center text-xs tracking-wide py-2.5 px-4" data-testid="preview-banner">
         <strong className="text-[#F0D3A4] font-semibold">Now booking</strong> · Online dental consultations with Dr. Prachi Laddha, BDS · WhatsApp {WHATSAPP_DISPLAY}
       </div>
