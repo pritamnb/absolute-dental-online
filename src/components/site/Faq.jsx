@@ -2,7 +2,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "..
 import { Reveal, MaskLines } from "./Reveal";
 
 export const faqs = [
-  ["How do I book a consultation?", "Pay ₹199, then select “Choose my appointment time”. Pick a slot on Cal.com and enter your WhatsApp number. You’ll receive an email confirmation, and Dr. Prachi will call you on WhatsApp at the booked time."],
+  ["How do I book a consultation?", "Pay ₹199, then select “Choose my appointment time”. Choose a date and time on Cal.com. Enter your name, email and WhatsApp number with country code, then tap “Confirm”. You’ll receive an email confirmation, and Dr. Prachi will call you on WhatsApp at the booked time."],
   ["Can a dentist diagnose everything online?", "No. Many dental concerns require an in-person examination, X-rays or a procedure. Dr. Prachi can explain what to do next and when to visit a dentist."],
   ["Is this an emergency dental service?", "No. Seek immediate local care for serious symptoms such as rapidly worsening facial swelling, breathing or swallowing problems, severe injury or uncontrolled bleeding."],
   ["Which languages can I use on the call?", "English is available. Ask on WhatsApp if you would prefer to speak in Hindi or Marathi."],

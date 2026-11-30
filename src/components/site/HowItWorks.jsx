@@ -1,9 +1,9 @@
 import { ArrowUpRight, CalendarCheck, CreditCard, Video } from "lucide-react";
 
 const steps = [
-  [CreditCard, "Pay ₹199", "One fee for a 20-minute consultation."],
-  [CalendarCheck, "Choose your time", "Pick an available time on Cal.com and receive confirmation by email."],
-  [Video, "Talk to Dr Prachi", "Discuss your concern and what to do next."],
+  [CreditCard, "Pay ₹199", "After payment, tap “Choose my appointment time” to open the calendar."],
+  [CalendarCheck, "Choose your time", "Pick a date and time. Enter your name, email and WhatsApp number, then tap “Confirm”."],
+  [Video, "Receive your call", "You’ll get a confirmation email. Dr. Prachi will video call you on WhatsApp at your booked time."],
 ];
 
 export const HowItWorks = () => (
@@ -11,7 +11,7 @@ export const HowItWorks = () => (
     <div className="overflow-hidden rounded-3xl border border-[#CCDAD3] bg-[#F2F6F3] lg:grid lg:grid-cols-[minmax(240px,1fr)_2.8fr]">
       <div className="flex flex-wrap items-center justify-between gap-3 bg-[#164039] px-5 py-4 text-white sm:px-7 lg:flex-col lg:items-start lg:justify-center lg:py-6">
         <h2 id="how-heading" className="font-serif-d text-3xl leading-tight tracking-tight sm:text-4xl">
-          From wondering <em className="text-[#F0D3A4]">to understanding.</em>
+          How your <em className="text-[#F0D3A4]">consultation works</em>
         </h2>
         <a href="#booking" className="inline-flex min-h-10 items-center gap-2 font-semibold underline decoration-[#C98B3B] underline-offset-4">
           Book a consultation <ArrowUpRight size={16} aria-hidden="true" />

@@ -62,7 +62,7 @@ export const Booking = () => {
             <p className="text-sm text-[#5A746F] mt-2">₹199 · 20-minute WhatsApp video consultation</p>
 
             {!payment ? <>
-              <p className="mt-4 text-sm text-[#43615B]">After payment, choose an available time on Cal.com. Your booking confirmation will arrive by email.</p>
+              <p className="mt-4 text-sm text-[#43615B]">After payment, tap “Choose my appointment time”. Pick a slot, then confirm with your name, email and WhatsApp number.</p>
               <ConsultationCheckout onVerified={setPayment} />
             </> : <>
             <p role="status" className="mt-4 flex items-center gap-2 text-sm font-semibold text-[#246846]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path className="payment-check" d="m4 12 5 5L20 6" pathLength="1" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>{payment.test_mode ? "Test payment verified. Appointment requests are available with live payments." : payment.promo_reference ? "Promo redeemed · ₹0 due" : "Payment received"}</p>
