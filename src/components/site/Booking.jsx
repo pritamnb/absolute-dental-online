@@ -65,11 +65,11 @@ export const Booking = () => {
               <p className="mt-4 text-sm text-[#43615B]">After payment, choose an available time on Cal.com. Your booking confirmation will arrive by email.</p>
               <ConsultationCheckout onVerified={setPayment} />
             </> : <>
-            <p role="status" className="mt-4 flex items-center gap-2 text-sm font-semibold text-[#246846]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path className="payment-check" d="m4 12 5 5L20 6" pathLength="1" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>{payment.test_mode ? "Test payment verified. Appointment requests are available with live payments." : "Payment received"}</p>
+            <p role="status" className="mt-4 flex items-center gap-2 text-sm font-semibold text-[#246846]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path className="payment-check" d="m4 12 5 5L20 6" pathLength="1" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>{payment.test_mode ? "Test payment verified. Appointment requests are available with live payments." : payment.promo_reference ? "Promo redeemed · ₹0 due" : "Payment received"}</p>
             {payment.booking_url && <a href={payment.booking_url} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#164039] px-4 py-4 font-semibold text-white">
               Choose my appointment time <ArrowUpRight aria-hidden="true" size={18} />
             </a>}
-            {!payment.test_mode && <p className="mt-4 text-sm text-[#43615B]">Keep your payment reference <strong>{payment.payment_id}</strong>. If you need help booking, <a className="underline" href={waLink(`Hello, I need help booking my consultation. My payment reference is ${payment.payment_id}.`)}>contact the clinic</a>.</p>}
+            {!payment.test_mode && <p className="mt-4 text-sm text-[#43615B]">Keep your {payment.promo_reference ? "promo" : "payment"} reference <strong>{payment.promo_reference || payment.payment_id}</strong>. If you need help booking, <a className="underline" href={waLink(`Hello, I need help booking my consultation. My reference is ${payment.promo_reference || payment.payment_id}.`)}>contact the clinic</a>.</p>}
             </>}
           </div>
         </Reveal>

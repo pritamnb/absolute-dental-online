@@ -18,6 +18,8 @@ export function ConsultationCheckout({ onVerified }) {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [pending, setPending] = useState(null);
+  const [showPromo, setShowPromo] = useState(false);
+  const [code, setCode] = useState("");
   useEffect(() => {
     try { setPending(JSON.parse(sessionStorage.getItem(pendingKey))); } catch { /* Storage may be unavailable. */ }
   }, []);
@@ -30,6 +32,23 @@ export function ConsultationCheckout({ onVerified }) {
       onVerified(data);
     } catch (error) {
       setNotice(`${error.message} Keep payment reference ${result.razorpay_payment_id}. Retry verification or contact the clinic before paying again.`);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function redeem(event) {
+    event.preventDefault();
+    setBusy(true);
+    setNotice("");
+    try {
+      const storageKey = "consultation.promo.claim";
+      const claim = sessionStorage.getItem(storageKey) || crypto.randomUUID();
+      sessionStorage.setItem(storageKey, claim);
+      const data = await post("redeem-promo", { code, claim });
+      onVerified(data);
+    } catch (error) {
+      setNotice(error.message);
     } finally {
       setBusy(false);
     }
@@ -75,9 +94,17 @@ export function ConsultationCheckout({ onVerified }) {
   }
 
   return <>
-    <button type="button" disabled={busy} className={buttonStyle} onClick={() => pending ? verify(pending) : start()}>
+    {!pending && <button type="button" disabled={busy} aria-expanded={showPromo} className="mt-4 text-sm font-semibold underline underline-offset-4" onClick={() => { setShowPromo(!showPromo); setNotice(""); }}>
+      {showPromo ? "Return to ₹199 checkout" : "Have a promo code?"}
+    </button>}
+    {showPromo && !pending ? <form onSubmit={redeem} className="mt-4">
+      <label className="block text-sm font-semibold">Promo code
+        <input required value={code} disabled={busy} onChange={event => setCode(event.target.value)} autoCapitalize="characters" className="mt-2 block w-full rounded-xl border p-3" />
+      </label>
+      <button disabled={busy || !code.trim()} className={buttonStyle}>{busy ? "Checking code…" : "Redeem for a free consultation"}</button>
+    </form> : <button type="button" disabled={busy} className={buttonStyle} onClick={() => pending ? verify(pending) : start()}>
       {busy ? "Processing…" : pending ? "Check payment and continue" : "Pay ₹199 for consultation"}
-    </button>
+    </button>}
     <p role="status" className="mt-3 text-sm text-[#43615B]">{notice}</p>
   </>;
 }
