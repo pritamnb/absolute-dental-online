@@ -55,7 +55,7 @@ export const Signup = () => {
                   {state === "loading" ? <Loader2 className="w-5 h-5 animate-spin" /> : <>Join the list <ArrowUpRight className="w-5 h-5 transition-transform duration-500 group-hover:rotate-45" /></>}
                 </button>
                 {state === "error" && <p className="text-sm text-[#F0B4A4]" data-testid="signup-error">Something went wrong. Please try again or message us on WhatsApp.</p>}
-                <p className="text-xs text-[#9FB3AC]">We only use your details to contact you about appointments. Please don't include health details here.</p>
+                <p className="text-xs text-[#9FB3AC]">We only use your details to contact you about appointments. Please don't include health details here. <a className="underline" href="/patient-policies.html#privacy">Patient privacy</a></p>
               </motion.form>
             )}
           </AnimatePresence>

@@ -32,6 +32,8 @@ export const Footer = () => (
         <Logo light testId="footer-logo" />
         <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
           {foot.map(([h, l]) => <a key={h} href={h} className="link-u pb-1 hover:text-white" data-testid={`footer-link-${h.slice(1)}`}>{l}</a>)}
+          <a href="/patient-policies.html#privacy" className="link-u pb-1">Patient privacy</a>
+          <a href="/patient-policies.html#refunds" className="link-u pb-1">Cancellations and refunds</a>
           <a href="https://www.instagram.com/absolutedentalcare2021/" target="_blank" rel="noopener noreferrer" className="link-u pb-1 hover:text-white" data-testid="footer-instagram">Instagram</a>
         </nav>
       </div>

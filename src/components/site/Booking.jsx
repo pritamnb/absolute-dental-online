@@ -63,6 +63,7 @@ export const Booking = () => {
             <h3 className="font-semibold">Already have a dental X-ray?</h3>
             <p>After booking, attach the image or PDF in the clinic’s WhatsApp chat before your consultation. This is optional.</p>
             <a href={waLink("Hello Dr Prachi, I have booked a consultation and would like to share my existing dental X-ray.")} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-semibold underline underline-offset-4">Send my X-ray on WhatsApp</a>
+            <a href="/patient-policies.html#privacy" className="ml-4 text-sm underline">Patient privacy</a>
           </div>
           <Reveal delay={0.15} className="mt-8 rounded-2xl bg-[#F4EADB] border border-[#E6D3B5] px-5 py-4 text-sm text-[#6B4F28]"><strong>Dental emergency?</strong> Severe swelling, trauma, uncontrolled bleeding or difficulty breathing needs immediate local care — please don't wait for an online appointment.</Reveal>
         </div>
