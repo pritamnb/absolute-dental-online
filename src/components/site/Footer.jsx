@@ -1,3 +1,4 @@
+import { WHATSAPP_DISPLAY } from "./contact";
 import { ArrowUpRight } from "lucide-react";
 import { Logo } from "./Logo";
 import { Reveal, MaskLines } from "./Reveal";
@@ -36,7 +37,7 @@ export const Footer = () => (
       </div>
       <p className="font-serif-d italic text-[19vw] lg:text-[15rem] leading-[0.85] tracking-tighter text-[#FAF9F5]/[0.08] mt-14 select-none whitespace-nowrap">absolute dental</p>
       <p className="text-xs leading-relaxed max-w-3xl mt-8 text-[#9FB3AC]" data-testid="footer-disclaimer">
-        © {new Date().getFullYear()} Absolute Dental Online · Online dental consultations with Dr. Prachi Laddha, BDS · WhatsApp +91 95273 75124. Online consultations provide guidance and do not replace an in-person examination, X-rays or emergency care. For severe swelling, trauma, uncontrolled bleeding or breathing difficulty, seek immediate local care. Reviews shown are from Dr. Prachi's in-person practice, Absolute Dental Care, Trimbakeshwar.
+        © {new Date().getFullYear()} Absolute Dental Online · Online dental consultations with Dr. Prachi Laddha, BDS · WhatsApp {WHATSAPP_DISPLAY}. Online consultations provide guidance and do not replace an in-person examination, X-rays or emergency care. For severe swelling, trauma, uncontrolled bleeding or breathing difficulty, seek immediate local care. Reviews shown are from Dr. Prachi's in-person practice, Absolute Dental Care, Trimbakeshwar.
       </p>
     </div>
   </footer>
